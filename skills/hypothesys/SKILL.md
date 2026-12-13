@@ -6,7 +6,7 @@ icon: crown
 color: green
 ---
 
-Interview the user relentlessly until you reach a shared understanding. This means making clear the hypothesis and premises, and the goal metrics to evaluate. Map this as a design tree: every decision branches into the decisions that hang off it.
+Interview the user relentlessly until you reach a shared understanding. This means making clear the hypothesis, premises, baseline, goal metrics, minimum meaningful gain, and falsification/refutation criteria. Map this as a design tree: every decision branches into the decisions that hang off it.
 
 Work in rounds like an interview. In the first round, the questions will be about things that are clear in the context; do not guess things you haven't heard yet. Ask every frontier question you think is necessary and give your recommended answer.
 Then wait for the user's answer for the next round.
@@ -27,4 +27,12 @@ Each round, the user's answers reshape the tree: settled decisions push the fron
 
 Finding facts is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The decisions are the user's: put each to them and wait.
 The session is done when the frontier is empty: every branch of the design tree is visited, and nothing is left silently assumed.
-Present the hypothesis, premises, and goal metrics reached at the end of the interview. Do not act on it until the user confirms you have reached a shared understanding.
+At the end of the interview, present and explicitly confirm all of the following with the user:
+- **Hypothesis**
+- **Premises**
+- **Baseline** (what the experiment must beat)
+- **Goal metrics** (how performance is evaluated)
+- **Minimum meaningful gain** (the threshold that makes an improvement worthwhile)
+- **Falsification / refutation criteria** (what result proves the hypothesis wrong)
+
+Do not act on it until the user confirms you have reached a shared understanding.

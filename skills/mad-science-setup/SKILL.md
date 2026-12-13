@@ -35,7 +35,20 @@ Offer multi-context (a root GLOSSARY-MAP.md pointing to per-context GLOSSARY.md 
 
 Show the user a draft of:
 
-- The ## Agent skills block to add to whichever of CLAUDE.md / AGENTS.md is being edited (see step 4 for selection rules)
+- The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules). Use this template (adjusting glossary path if multi-context):
+
+```markdown
+## Agent skills
+
+This repository uses the **mad-science** hypothesis-driven data science workflow:
+
+- **Experiment docs:** `docs/experiments-doc/`
+- **Experiment pipelines:** `docs/experiments-pipeline/`
+- **Literature notes:** `docs/literature/`
+- **Domain glossary:** `GLOSSARY.md` (use its domain terminology in hypotheses, docs, and code)
+- **Main flow:** `/hypothesys` → `/to-doc` → `/experiment-pipeline` → `/let-it-rip` → `/exp-review`
+- **Orientation:** run `/what-i-do` when unsure which skill to invoke next.
+```
 
 4. Write
 Pick the file to edit:
@@ -54,20 +67,20 @@ If you create the file, add these rules to it:
 
 
 ```
-## Docs Indice
+## Docs Index
 
 
 ### Articles
 <article_name_file.md> : <article short description>
 
 ### Experiments Docs
-<experiments_name_file.md> : <experiment short summary> - 
-** Already complete? ** : Answer yes or no. If yes, add the date.
+<experiments_name_file.md> : <experiment short summary> -
+**Already complete?**: Answer yes or no. If yes, add the date.
 
 
 ### Experiments Pipeline
-<experiments_pipeline_name_file.md> : <experiment pipeline short summary> - 
-** Already complete? ** : Answer yes or no. If yes, add the date.
+<experiments_pipeline_name_file.md> : <experiment pipeline short summary> -
+**Already complete?**: Answer yes or no. If yes, add the date.
 
 ```
 

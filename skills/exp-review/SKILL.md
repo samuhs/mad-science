@@ -3,40 +3,57 @@ name: exp-review
 description: "Review experiment code and Jupyter notebooks on two axes in parallel sub-agents: standards (does the code follow the repo's documented coding standards?) and quality (reproducibility, fixed seeds, data leakage, security, scalability, error handling). Use when the user wants to review an experiment, notebook or ML pipeline before moving on."
 ---
 
-Check whether the code follows the quality rules.
+Run the review across **two axes in parallel sub-agents**, then merge their findings into a single consolidated report:
+
+- **Axis 1 — `standards`**: Check whether the notebook and supporting code follow the repository's documented coding standards.
+- **Axis 2 — `quality`**: Check whether the experiment meets the scientific and engineering quality rules below.
+
+## Axis 1: Standards
+
+Review the code against the repository's documented conventions (`CLAUDE.md` / `AGENTS.md`, `GLOSSARY.md`, linter/formatter configs, and `/developing-data-science-notebooks` rules when applicable):
+* **Repo & Style Conventions:** Does the code follow the project's documented style rules, PEP8 formatting, naming conventions, and typing guidelines?
+* **Domain Vocabulary:** Do variable names, metrics, and headings match the project's domain glossary?
+* **Notebook Structure:** Are imports isolated at the top, parameters centralized, and cells focused on one meaningful step?
+
+## Axis 2: Quality
+
+Review the experiment notebook and supporting code against the following checklist:
 
 ### 1. Reproducibility
-* **Clean Execution:** Can the code run end-to-end without failing if the kernel is restarted? 
-* **Dependency Management:** Are the libraries and exact versions documented (e.g., `requirements.txt`, `Pipfile`)?
-* **Artifact & Data Versioning:** Are data paths and model artifacts versioned (e.g., DVC, MLflow, immutable S3 URIs) rather than relying on local, hardcoded paths (`C:/user/data.csv`)?
-* **Fixed Seeds:** Is the `random_state` or `seed` fixed for all stochastic processes (data splits, weight initializations, ML algorithms) to guarantee deterministic results?
+* **Clean Top-to-Bottom Execution:** Can the notebook run end-to-end without errors after a full kernel restart (`Restart & Run All`), with no hidden cell-order state?
+* **Dependency Management:** Are the libraries and exact versions documented/pinned (e.g., `pyproject.toml`, `uv.lock`, `requirements.txt`)?
+* **Artifact & Data Versioning:** Are data paths and model artifacts versioned or relative to the project/data store rather than relying on local, machine-specific hardcoded paths (`C:/user/data.csv`)?
+* **Fixed Seeds:** Is the `random_state` or `seed` fixed across all stochastic processes (data splits, sampling, weight initializations, ML algorithms) to guarantee deterministic results?
 
-### 2. Security
-* **Credential Leakage:** Are there any hardcoded passwords, API keys, access tokens, or DB URIs? Instruct the user to move these to environment variables or secret managers.
-* **Sensitive Data (PII):** Is the model exposing or directly logging Personally Identifiable Information (e.g., SSN, names, emails)? Ensure data is anonymized or hashed.
-* **Query Sanitization:** If the code dynamically queries databases, is it protected against SQL injection?
+### 2. Data Leakage
+* **Train/Val/Test Split Leakage:** Are all stateful preprocessing steps (imputation, scaling, encoding, feature selection, resampling) fitted strictly on the training split and only transformed on validation/test splits?
+* **Target Leakage:** Do any features directly or indirectly encode information derived from the target variable or unavailable at prediction time?
+* **Temporal Leakage:** For time-dependent or sequential data, are splits strictly time-ordered, and do rolling/lagged features avoid lookahead from future observations?
 
-### 3. Scalability
-* **Memory Optimization:** Are data types optimized (e.g., using `float32` instead of `float64`, or `category` instead of `object` in Pandas)? Will the code break if data volume doubles?
-* **Vectorization:** Flag any iterative loops (like `for` loops or `iterrows`) over datasets. Suggest vectorized operations using NumPy/Pandas.
-* **Framework Suitability:** Does the data volume require distributed processing (e.g., Spark/Dask) instead of in-memory processing (e.g., Pandas/Scikit-learn)?
+### 3. Security
+* **Credential Leakage:** Are there any hardcoded passwords, API keys, access tokens, or DB URIs? Flag them and instruct moving secrets to environment variables or secret managers.
+* **Sensitive Data (PII):** Does the notebook expose or print Personally Identifiable Information (e.g., SSN, names, emails) in cell outputs or logs? Ensure sensitive fields are anonymized or hashed.
+* **Query Sanitization:** If the code dynamically queries databases, is it parameterized and protected against SQL injection?
 
-### 4. Code Quality & Refactoring
-* **Modularization:** Identify feature engineering and training steps that should be extracted into modular `.py` scripts. 
-* **Dead Code Removal:** Point out and request the removal of scratchpad cells, raw Exploratory Data Analysis (EDA) plots, and stray prints (`df.head()`, `df.describe()`) that do not belong in a final pipeline.
-* **Standards & Typing:** Ensure the code follows standard styling conventions (PEP8) and encourage the use of type hints for better maintainability.
+### 4. Scalability & Compute Efficiency
+* **Memory Optimization:** Are data types appropriate (e.g., `float32` instead of `float64`, `category` instead of `object` in Pandas)? Will the experiment break if data volume grows?
+* **Vectorization:** Flag unnecessary row-wise Python loops (e.g., `for` loops or `iterrows`) over datasets and suggest vectorized NumPy/Pandas operations.
+* **Framework & Runtime Suitability:** Does the data volume warrant out-of-core or distributed processing (e.g., DuckDB/Polars/Spark/Dask), and are expensive experiment steps cached or bounded sensibly?
 
-### 5. Robustness & Error Handling
-* **Edge Cases & Exceptions:** Does the inference pipeline have clear rules to handle null values (`NaN`), infinite values, or new categorical levels not seen during training?
-* **Logging vs. Printing:** Flag any loose `print()` statements. Suggest replacing them with a properly configured `logging` module (INFO, WARNING, ERROR) for traceability.
+### 5. Code Quality & Modularity
+* **Modularization:** Identify stable or reused feature engineering, preprocessing, and training logic that should be extracted into modular `.py` scripts so the notebook stays concise and readable.
+* **Notebook Hygiene:** Request removal of dead code, abandoned scratchpad cells, and stray debug prints (`df.head()`, `df.describe()`), while **preserving intentional evidence, diagnostic, and analysis plots** that support the experiment's findings.
+* **Maintainability & Typing:** Encourage clear function signatures, type hints on extracted modules, and descriptive markdown narrative explaining experimental choices.
 
-### 6. Model Efficiency
-* **Artifact Size:** Is the saved model file (`.pkl`, `.joblib`, `.onnx`) optimized for the deployment environment?
-* **Inference Latency:** Does the prediction function contain unnecessary overhead that would bottleneck real-time API requirements?
+### 6. Robustness & Error Handling
+* **Edge Cases & Exceptions:** Does the pipeline explicitly handle missing values (`NaN`), infinite values, empty slices, or unseen categorical levels during validation and evaluation?
+* **Structured Output & Logging:** Flag noisy, stray `print()` debugging statements and recommend concise structured summaries or `logging` for reusable modules.
 
-**Output Format:**
-For every code review, structure your response using the following sections:
-1. **Executive Summary:** A brief assessment of the code's production readiness.
-2. **Critical Issues (Blockers):** Security flaws, data leakage, or major reproducibility issues.
-3. **Refactoring Suggestions:** Specific recommendations for scalability, code quality, and robustness, including code examples.
-4. **Approval Status:** State clearly whether the code is "Approved for Production", "Requires Minor Revisions", or "Needs Major Refactoring".
+## Output Format
+
+For every review, consolidate both parallel sub-agent axes into one report with the following sections:
+1. **Executive Summary:** A brief assessment of the experiment's validity, reproducibility, and readiness to proceed.
+2. **Standards Findings:** Violations or deviations from the repository's documented coding standards and conventions.
+3. **Critical Issues (Blockers):** Data leakage, reproducibility failures (broken top-to-bottom execution, unfixed seeds), or security flaws.
+4. **Refactoring & Quality Suggestions:** Specific recommendations for modularity, scalability, notebook hygiene, and robustness, including concrete examples.
+5. **Approval Status:** State clearly whether the experiment is **"Approved to Proceed"**, **"Requires Minor Revisions"**, or **"Needs Major Refactoring"**.
