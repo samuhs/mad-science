@@ -52,7 +52,7 @@ Source: `skills/what-i-do/SKILL.md` (wins over this file on divergence).
 | Skill | Role | When to use |
 |---|---|---|
 | `/hypothesys` | Sharpens the hypothesis and premises through an interview. | First step of the flow. |
-| `/to-doc` | Consolidates the discussion into an experiment doc and publishes it to the issue tracker. | Experiment contract. |
+| `/to-doc` | Consolidates the discussion into an experiment doc at `docs/experiments-doc/<today_date>_<hypothesis>.md`. | Experiment contract. |
 | `/experiment-pipeline` | Builds a sliced pipeline and tracks the rounds. | Execution in slices. |
 | `/let-it-rip` | Implements the experiment in the notebook (expectation-driven). | Time to implement. |
 | `/exp-review` | Reviews the experiment code (standards + quality) in parallel. | Gate before moving on. |

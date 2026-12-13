@@ -46,7 +46,7 @@ nodes=22 edges=26 layers=9 critPaths=6 runnable=9 anomalies=2
 
 Default doc: the newest `docs/experiments-pipeline/*.md`, or the one the user points to. Use `--html` / `--mmd` to redirect output.
 
-Then **show the user the HTML** (`open <name>.html` on macOS, `xdg-open` on Linux) and paste the Mermaid block in chat for pasting into an MR/issue/Backstage.
+Then **show the user the HTML** (`open <name>.html` on macOS, `xdg-open` on Linux) and paste the Mermaid block in chat for pasting into a PR/issue/docs.
 
 ## Architecture — do not rewrite the HTML
 
@@ -95,5 +95,5 @@ The full manual checklist is in `references/interaction.md`.
 - Building a CDN-dependent HTML that fails offline or behind the proxy — the artifact must open from `file://`.
 - Reporting a single critical path when several maximal paths exist.
 - Hand-writing the HTML instead of editing the template and re-running `render.py`.
-- Detecting human work from the Result prose (it false-positives on words like "pool anotado"); the title is the signal.
+- Detecting human work from the Result prose (it false-positives on phrases like "labeled pool"); the title is the signal.
 - Editing the pipeline doc while rendering the graph.

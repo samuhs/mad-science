@@ -19,7 +19,7 @@ If you are using the experiment pipeline, update the doc at the end of each expe
   - **expectation-driven-science**: Development guide for the data-science process.
   - **developing-data-science-notebooks**: Development rules for writing usable, higher-quality notebooks in a data-science context.
 
-2. Create the .env with uv if it does not exist, and use it to run.
+2. Create the `.venv` with `uv` if it does not exist, and use it to run.
 
 3. For each cell you write, run it to make sure it works.
 

@@ -43,6 +43,6 @@ When the shape of the question itself is in question (what the analysis intends 
 
 - **Expectation before trust (red).** Declare the hypothesis/prediction *before* looking at the result and running the verification, then only enough analysis/pipeline to pass it. Don't anticipate future hypotheses or add speculative checks.
 - **One slice at a time.** One seam, one expectation, one minimal verification per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the hypothesis loop.
+- **Refactoring is not part of the loop.** It belongs to the review stage (see `/exp-review`), not the hypothesis loop.
 - **Deviation is information, not failure.** When the expectation fails, the next step is not "make it pass at all costs": it is to **investigate** whether the deviation is (a) bad data / pipeline error, or (b) a wrong premise by the scientist. Classifying correctly decides whether the fix is technical or whether the expectation needs to be revised with justification.
 - **Separate exploratory from confirmatory.** Exploratory discovers hypotheses and is free-form; confirmatory tests hypotheses and is rigid (expectation pre-registered before collection). Don't treat exploratory analysis as confirmatory — that classic error fabricates conclusions without support.

@@ -139,7 +139,7 @@ way TDD does for code.
 | Skill | What it does | When to use |
 |---|---|---|
 | `/hypothesys` | Interview ("grill") that sharpens the hypothesis and its premises. | First step: make the idea clear and falsifiable. |
-| `/to-doc` | Consolidates what has been discussed into an experiment doc and publishes it to the issue tracker. | After sharpening the hypothesis; fixes the experiment contract. |
+| `/to-doc` | Consolidates what has been discussed into an experiment doc at `docs/experiments-doc/<today_date>_<hypothesis>.md`. | After sharpening the hypothesis; fixes the experiment contract. |
 | `/experiment-pipeline` | Turns the doc into a pipeline, slicing the work and tracking the rounds. | When the contract is settled and you want to run in slices. |
 | `/let-it-rip` | Implements the experiment in the notebook following the *expectation-driven* rules. | Time to get your hands dirty. |
 | `/exp-review` | Reviews the experiment code (standards + quality) in parallel sub-agents. | Gate after each implementation, before moving on. |
