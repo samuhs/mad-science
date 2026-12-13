@@ -22,9 +22,20 @@ You have a hypothesis and want to test it. The flow has four steps, in order:
 1. **`/hypothesys`** — Understand and sharpen the user's hypothesis through a short interview. This is the first step: it clarifies the hypothesis, the premises, and the goal metrics of the experiment before anything is built.
 2. **`/to-doc`** — Write the experiment doc for the idea to be developed. This fixes and consolidates the ideas, giving the next step a stable contract to implement against.
 3. **`/experiment-pipeline`** — Transform the doc into a pipeline workflow, breaking it into small slices to run and tracking the experiment rounds.
+   - Before modeling, run **`/data-audit`** to gate dataset quality, PII hygiene, split integrity, and establish a mandatory trivial baseline.
 4. **`/let-it-rip`** — Implement the hypothesis safely in a notebook.
    - Follows the rules of `/expectation-driven-science` so the science code stays rigorous (expectation before trust, vertical slices, deviation-as-information).
-   - Every implementation is reviewed by `/exp-review` to ensure the code state is correct before moving on.
+   - Every implementation is reviewed by `/exp-review` to ensure the code/notebook state is sound before moving on.
+   - After execution, run **`/eval-rigor`** to audit statistical and empirical validity (uncertainty, paired tests, ablations, slice error analysis) before declaring a hypothesis supported or refuted.
+
+## Rigor Gates
+
+Pre- and post-execution scientific gates that pair with the main flow:
+
+| Skill | Role | When to use |
+|---|---|---|
+| `/data-audit` | Audits schema, quality, PII, split integrity, and leakage, and runs a mandatory dummy baseline (`Go` / `Fix-before-modeling`) | Gate before `/let-it-rip`, once the contract/pipeline is settled |
+| `/eval-rigor` | Audits statistical significance, uncertainty intervals, minimum meaningful gain, ablations, slice errors, and generalization (`Hypothesis Supported` / `Inconclusive` / `Hypothesis Refuted`) | Gate after `/let-it-rip` (complementing `/exp-review`), before accepting or refuting a hypothesis |
 
 ## Standalone
 
@@ -57,5 +68,7 @@ Development principles — reference material that guides **how** to develop, no
 | `/hypothesys` | Clarity of the question | Hypothesis + premises + goal metrics | Undefined falsifiability (hindsight) |
 | `/to-doc` | Experiment contract | Doc with baseline, metrics, validation | Trust before expectation |
 | `/experiment-pipeline` | Slice-based execution | Sliced pipeline + tracked rounds | Untracked experiment rounds |
+| `/data-audit` | Pre-modeling data & baseline gate | Audit report + dummy baseline + `Go`/`Fix-before-modeling` verdict | Modeling on leaky, broken, or PII-exposed data without a real floor |
 | `/let-it-rip` | Rigorous implementation | Notebook + expectation-driven rules | Ad-hoc science code |
-| `/exp-review` | Final verification | Approved code state | Unreviewed error / bias |
+| `/exp-review` | Code & notebook verification | Approved code/notebook state | Unreviewed code defects / leakage / reproducibility gaps |
+| `/eval-rigor` | Statistical & empirical validation | Rigor report + `Supported`/`Inconclusive`/`Refuted` verdict | False positives, unquantified uncertainty, slice regressions |
