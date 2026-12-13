@@ -54,8 +54,10 @@ Source: `skills/what-i-do/SKILL.md` (wins over this file on divergence).
 | `/hypothesys` | Sharpens the hypothesis and premises through an interview. | First step of the flow. |
 | `/to-doc` | Consolidates the discussion into an experiment doc at `docs/experiments-doc/<today_date>_<hypothesis>.md`. | Experiment contract. |
 | `/experiment-pipeline` | Builds a sliced pipeline and tracks the rounds. | Execution in slices. |
+| `/data-audit` | Audits dataset quality, PII, split integrity, and leakage, and establishes a trivial baseline. | Gate before `/let-it-rip`. |
 | `/let-it-rip` | Implements the experiment in the notebook (expectation-driven). | Time to implement. |
-| `/exp-review` | Reviews the experiment code (standards + quality) in parallel. | Gate before moving on. |
+| `/exp-review` | Reviews the experiment code (standards + quality) in parallel. | Code/notebook gate before moving on. |
+| `/eval-rigor` | Audits statistical and empirical validity (uncertainty, paired tests, ablations, slices, generalization). | Gate after `/let-it-rip`, before validating claims. |
 | `/expectation-driven-science` | Scientific discipline (hypothesis → prediction → verification). | Rigor reference. |
 | `/developing-data-science-notebooks` | Production-grade notebook practices. | Creating/refactoring notebooks. |
 | `/literature-research` | Research on primary sources, findings saved as Markdown. | State of the art. |

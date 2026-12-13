@@ -8,7 +8,7 @@
 > GitHub Copilot, Cursor, Gemini CLI and more). They take a raw idea all the way to
 > a validated, reviewed notebook and, when it earns it, to a paper.
 
-**mad-science** is a set of 14 [Agent Skills](https://skills.sh/samuhs/mad-science)
+**mad-science** is a set of 16 [Agent Skills](https://skills.sh/samuhs/mad-science)
 that teach a coding agent to run machine learning and data science experiments the
 way a careful scientist would: state a falsifiable hypothesis, write down the
 expected result before looking at the data, implement the experiment in a Jupyter
@@ -141,8 +141,10 @@ way TDD does for code.
 | `/hypothesys` | Interview ("grill") that sharpens the hypothesis and its premises. | First step: make the idea clear and falsifiable. |
 | `/to-doc` | Consolidates what has been discussed into an experiment doc at `docs/experiments-doc/<today_date>_<hypothesis>.md`. | After sharpening the hypothesis; fixes the experiment contract. |
 | `/experiment-pipeline` | Turns the doc into a pipeline, slicing the work and tracking the rounds. | When the contract is settled and you want to run in slices. |
+| `/data-audit` | Audits dataset quality, PII, split integrity, and leakage, and runs a mandatory trivial baseline (`Go` / `Fix-before-modeling`). | Gate before `/let-it-rip`, to verify data readiness and establish an empirical floor. |
 | `/let-it-rip` | Implements the experiment in the notebook following the *expectation-driven* rules. | Time to get your hands dirty. |
-| `/exp-review` | Reviews the experiment code (standards + quality) in parallel sub-agents. | Gate after each implementation, before moving on. |
+| `/exp-review` | Reviews the experiment code (standards + quality) in parallel sub-agents. | Code/notebook gate after each implementation, before moving on. |
+| `/eval-rigor` | Audits statistical and empirical validity (uncertainty, paired tests, ablations, slice errors, generalization). | Gate after `/let-it-rip` (complementing `/exp-review`), before declaring a hypothesis supported or refuted. |
 
 ### Scientific discipline / reference
 
@@ -172,8 +174,10 @@ way TDD does for code.
 | My hypothesis is weak or I want to stress-test the logic | `/hypothesys` |
 | I want to check the state of the art | `/literature-research` |
 | I want a closed experiment contract/scope | `/to-doc` |
-| I want to move to execution | `/experiment-pipeline` → `/let-it-rip` |
-| I finished an experiment and want a review | `/exp-review` |
+| I want to audit data quality, splits, and establish a trivial baseline before modeling | `/data-audit` |
+| I want to move to execution | `/experiment-pipeline` → `/data-audit` → `/let-it-rip` |
+| I finished an experiment and want a code/notebook review | `/exp-review` |
+| I want to validate statistical significance, ablations, and slice errors before accepting results | `/eval-rigor` |
 | I want to turn the results into a paper | `/to-article` |
 
 ## FAQ

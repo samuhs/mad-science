@@ -15,8 +15,10 @@ Install with `npx skills add samuhs/mad-science`, or as a plugin with `claude pl
 - [hypothesys](https://github.com/samuhs/mad-science/blob/main/skills/hypothesys/SKILL.md): interview that makes a data science hypothesis falsifiable, with premises, baseline and success metric
 - [to-doc](https://github.com/samuhs/mad-science/blob/main/skills/to-doc/SKILL.md): turns the discussion into an experiment doc (the experiment contract)
 - [experiment-pipeline](https://github.com/samuhs/mad-science/blob/main/skills/experiment-pipeline/SKILL.md): slices the doc into tracked experiments with status and dependencies
+- [data-audit](https://github.com/samuhs/mad-science/blob/main/skills/data-audit/SKILL.md): pre-modeling gate for dataset quality, PII, split integrity, leakage, and mandatory trivial baseline
 - [let-it-rip](https://github.com/samuhs/mad-science/blob/main/skills/let-it-rip/SKILL.md): implements each experiment in a Jupyter notebook, expectation-first
 - [exp-review](https://github.com/samuhs/mad-science/blob/main/skills/exp-review/SKILL.md): reviews notebooks for standards, reproducibility, data leakage and security
+- [eval-rigor](https://github.com/samuhs/mad-science/blob/main/skills/eval-rigor/SKILL.md): post-experiment gate for statistical significance, uncertainty intervals, ablations, slice error analysis, and generalization
 
 ## Reference skills
 
