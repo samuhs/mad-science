@@ -261,7 +261,8 @@ skills/
     ├── references/      # supporting material (optional)
     └── scripts/         # executable support + tests (optional)
 scripts/
-└── validate_plugin.py   # validates skills, catalogue and manifests
+├── validate_plugin.py   # validates skills, catalogue and manifests
+└── release_check.py     # version and changelog gates for the release workflow
 examples/
 └── parkinsons-group-leakage/  # runnable subject-leakage demonstration
 ```
@@ -284,8 +285,9 @@ examples/
    python3 scripts/validate_plugin.py
    ```
 
-6. **Release:** bump `version` in all three manifests (`.claude-plugin/plugin.json`,
-   `.cursor-plugin/plugin.json`, `plugin.json`). The validator fails if they diverge.
+6. **Release:** follow [RELEASING.md](RELEASING.md). Bump `version` in all three
+   manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`,
+   `plugin.json`) and keep them identical. The validator fails if they diverge.
 
 ### Local development
 

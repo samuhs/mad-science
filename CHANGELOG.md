@@ -1,0 +1,106 @@
+# Changelog
+
+All notable changes to mad-science are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
+currently declare `version: 0.1.0`. No version has been tagged or released yet.
+
+## [1.0.0] - Unreleased
+
+### Added
+
+- `examples/parkinsons-group-leakage`: a runnable demonstration that a row-wise split of the UCI Parkinson's voice recordings leaks subject identity, and that `/data-audit` blocks that split.
+
+First tagged release. It packages the current state of `main` (commit `87bf8d7`, 2026-12-13).
+
+### The skill set: 16 skills
+
+Main flow, from hypothesis to notebook:
+
+- `/hypothesys`: an interview that sharpens a hypothesis until it is clear and falsifiable. At the end it confirms the hypothesis, premises, baseline, goal metrics, minimum meaningful gain and falsification/refutation criteria.
+- `/to-doc`: writes the experiment contract to `docs/experiments-doc/<today_date>_<hypothesis>.md`.
+- `/experiment-pipeline`: splits the doc into slices and tracks the experiment rounds.
+- `/data-audit`: a gate before modeling. It checks schema, quality, PII, split integrity and leakage, runs a mandatory trivial baseline, and ends with `Go` or `Fix-before-modeling`.
+- `/let-it-rip`: implements the experiment in a Jupyter notebook, following the expectation-driven rules.
+- `/exp-review`: reviews the notebook on two axes in parallel sub-agents, `standards` and `quality`. The quality axis covers reproducibility, fixed seeds, data leakage (split, target and temporal) and security.
+- `/eval-rigor`: a gate after the experiment. It checks uncertainty, paired significance tests, minimum meaningful gain, ablations, slice errors and generalization, and ends with `Hypothesis Supported`, `Inconclusive` or `Hypothesis Refuted`.
+
+Discipline and reference:
+
+- `/expectation-driven-science`: the hypothesis → prediction → verification discipline.
+- `/developing-data-science-notebooks`: practices for production-grade notebooks.
+- `/literature-research`: research on primary sources, saved to `docs/literature/`.
+- `/to-article`: turns results and docs into a scientific or technical article.
+
+Utilities:
+
+- `/mad-science-setup`: sets up the repo layout and docs once.
+- `/experiment-graph`: a read-only interactive graph of the pipeline doc.
+- `/critic-review`: a critical review of the whole project against the state of the art.
+- `/notify-gchat-human-wait`: sends a Google Chat card when the agent is waiting for a human.
+- `/what-i-do`: the orientation map and canonical catalogue.
+
+### Packaging and install
+
+- A plugin for Claude Code, Codex and GitHub Copilot through the `samuhs` marketplace (`.claude-plugin/`), and for Cursor (`.cursor-plugin/plugin.json`).
+- A portable manifest (`plugin.json`, agent-plugins.org) for Codex.
+- Gemini CLI install through `gemini skills install`, and any agent supported by skills.sh through `npx skills add samuhs/mad-science`.
+
+### Quality
+
+- `scripts/validate_plugin.py` checks that the frontmatter `name` matches the folder, that every skill is catalogued in `what-i-do` and the README, that the manifests agree on name and version, and that no description has an unquoted `: `.
+- CI (`.github/workflows/validate.yml`) runs the validator, the `notify-gchat-human-wait` tests and the `experiment-graph` model tests.
+- `llms.txt` gives an LLM-readable map of the repo, and `assets/social-preview.png` (1280×640) is the social preview image.
+
+## 2026-12-13: rigor gates and skill fixes
+
+Merged in PR #3 and PR #4.
+
+### Added
+
+- `/data-audit`, a pre-modeling gate for data quality, PII, split integrity, leakage and a trivial baseline. It writes `docs/data-audit/<today_date>_<dataset>.md`. (#4)
+- `/eval-rigor`, a post-experiment gate for statistical and empirical validity. It writes `docs/eval-rigor/<today_date>_<experiment>.md`. (#4)
+- Both gates are registered in `what-i-do` (Main Flow, a new Rigor Gates table, and Flow Checks), in the README catalogue and quick guide, in `CLAUDE.md` and in `llms.txt`. The README skill count went from 14 to 16. (#4)
+
+### Changed
+
+- `/exp-review` now spells out the two parallel review axes, `standards` and `quality`. It gained an explicit Data Leakage checklist (train/val/test split leakage, target leakage, temporal leakage). It now reviews experimental notebooks ("Approved to Proceed") instead of production services. (#3)
+- `/hypothesys` now confirms the baseline, minimum meaningful gain and falsification/refutation criteria, alongside the hypothesis, premises and goal metrics. (#3)
+- `/literature-research` now uses an explicit evidence hierarchy (peer-reviewed venues and primary arXiv papers, standard benchmarks and datasets, evaluation protocols) and saves to `docs/literature/` by default. (#3)
+
+### Fixed
+
+- `/let-it-rip` step 2 said `.env` where it meant `.venv`, so agents could touch the secrets file instead of creating the Python virtual environment with `uv`. (#3)
+- `/expectation-driven-science` pointed to a non-existent "code-review skill". It now points to `/exp-review`. (#3)
+- `/mad-science-setup`: fixed "Docs Indice" → "Docs Index" and broken bold markdown, and added the `## Agent skills` template that steps 1 and 3 refer to. (#3)
+- The `/to-doc` description in `CLAUDE.md` and the README now matches `skills/to-doc/SKILL.md`. The outdated issue-tracker claim was removed. (#3)
+- `/experiment-graph` had pt-BR and company-specific wording ("pool anotado", "MR/issue/Backstage"). It now says "labeled pool" and "PR/issue/docs". (#3)
+
+## 2026-11-11: maintainers
+
+Merged in PR #2.
+
+### Added
+
+- A Maintainers section in the README, crediting @samuhs and @Lorenzuou. (#2)
+
+## 2026-10-30: first public release as a multi-agent plugin
+
+Initial commit `8b35743`, the fix `613c0e4`, and PR #1.
+
+### Added
+
+- The first public version, with 14 skills: `critic-review`, `developing-data-science-notebooks`, `exp-review`, `expectation-driven-science`, `experiment-graph`, `experiment-pipeline`, `hypothesys`, `let-it-rip`, `literature-research`, `mad-science-setup`, `notify-gchat-human-wait`, `to-article`, `to-doc` and `what-i-do`. (`8b35743`)
+- Plugin packaging: `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (one `samuhs` marketplace shared by Claude Code, Codex and Copilot), `.cursor-plugin/plugin.json` for Cursor, and a portable `plugin.json`. (`8b35743`)
+- Skill scripts resolve project files from the working directory, so they work when the plugin is installed outside the project. (`8b35743`)
+- `scripts/validate_plugin.py` and the CI workflow `validate`, which check frontmatter, the catalogue and the manifests. (`8b35743`)
+- A README with install steps for each agent, plus special thanks to Matt Pocock (`mattpocock/skills`) and Lauren Tan (`pstack`). (`8b35743`)
+- MIT license. (`8b35743`)
+- Discoverability work in PR #1: 9 skill descriptions rewritten with concrete actions and trigger phrases; a README intro, a *Why* section, an example session and an FAQ; `llms.txt`; `assets/social-preview.png` and `.svg` (1280×640); and more keywords in the manifests. (#1)
+
+### Fixed
+
+- The `experiment-graph` description had an unquoted `: `, which made its frontmatter invalid YAML, so strict parsers such as skills.sh could not read the skill. The validator now rejects that pattern. (`613c0e4`, documented in #1)
