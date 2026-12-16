@@ -13,6 +13,7 @@ currently declare `version: 0.1.0`. No version has been tagged or released yet.
 ### Added
 
 - `examples/parkinsons-group-leakage`: a runnable demonstration that a row-wise split of the UCI Parkinson's voice recordings leaks subject identity, and that `/data-audit` blocks that split.
+- `.github/workflows/examples.yml`: CI builds the Parkinson's example image and checks `--summary-only` offline (80 columns, no ANSI color, figures match `results/summary.csv`).
 
 First tagged release. It packages the current state of `main` (commit `87bf8d7`, 2026-12-13).
 

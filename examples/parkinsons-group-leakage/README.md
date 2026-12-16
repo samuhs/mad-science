@@ -42,6 +42,20 @@ Check that every summary line fits in 80 columns:
 python -m unittest tests/test_summary_width.py
 ```
 
+## Continuous integration
+
+[`.github/workflows/examples.yml`](../../.github/workflows/examples.yml) runs
+on pull requests and on pushes to `main` when `examples/**`, that workflow,
+or its checker scripts change. The job's token is `contents: read`. It builds this image, then runs
+`python run_experiment.py --summary-only` with `docker run --network none`,
+`NO_COLOR=1`, and no TTY, so the job cannot download the UCI dataset.
+
+The check rejects any line longer than 80 columns and any ANSI color code.
+It reads `results/summary.csv` in the job and requires the printed ROC AUC
+and balanced-accuracy figures to match that file (three decimal places).
+`pytest` also runs `tests/test_summary_width.py`, which only reprints the
+saved summary.
+
 On a machine that already has Python 3.13, `unar` (or `7z`), and the pins in
 `requirements.txt`: `make run` does the same steps.
 
