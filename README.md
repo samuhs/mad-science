@@ -9,6 +9,19 @@
 > GitHub Copilot, Cursor, Gemini CLI and more). They take a raw idea all the way to
 > a validated, reviewed notebook and, when it earns it, to a paper.
 
+<picture>
+  <source srcset="docs/assets/summary.gif" type="image/gif">
+  <img src="docs/assets/summary.png" width="800" alt="Terminal run of the Parkinson's group-leakage example showing AUC 0.958 → 0.885 and the line &quot;Blocked by /data-audit: recordings of the same subject appear in train and test.&quot;">
+</picture>
+
+A random row split on the UCI Parkinson's voice dataset reports AUC 0.958.
+Splitting by person gives 0.885. In
+[`examples/parkinsons-group-leakage/`](examples/parkinsons-group-leakage/),
+the row split's nearest training recording is from the same person 60.3% of
+the time, and `/data-audit` blocks it before modeling.
+
+Methodology demo, not a diagnostic tool. Dataset: UCI Parkinson's Disease Classification (CC BY 4.0).
+
 **mad-science** is a set of 16 [Agent Skills](https://skills.sh/samuhs/mad-science)
 that teach a coding agent to run machine learning and data science experiments the
 way a careful scientist would: state a falsifiable hypothesis, write down the
@@ -143,6 +156,14 @@ no color, and figures read from `results/summary.csv`.
 | Example | What it shows |
 |---|---|
 | [`parkinsons-group-leakage`](examples/parkinsons-group-leakage/) | On the UCI Parkinson's voice recordings, a row-wise split puts the same subject in train and test. `/data-audit` is the gate that blocks it. |
+
+<a href="examples/parkinsons-group-leakage/">
+<picture>
+  <source srcset="docs/assets/mechanism_nearest_neighbour.svg" type="image/svg+xml">
+  <source srcset="docs/assets/mechanism_nearest_neighbour@2x.png" type="image/png">
+  <img src="docs/assets/mechanism_nearest_neighbour.png" width="800" alt="Share of test recordings whose nearest training neighbour is the same subject, naive row split versus honest subject-disjoint split.">
+</picture>
+</a>
 
 ## Skill catalogue
 
