@@ -36,7 +36,7 @@ jobs:
 
       - name: Example tests
         run: |
-          pip install pytest
+          pip install pytest "nbformat>=5.10"
           python -m pytest examples/parkinsons-group-leakage/tests -q
 
       - name: Build example image

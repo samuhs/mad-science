@@ -12,6 +12,8 @@ import re
 import unittest
 from pathlib import Path
 
+import nbformat
+
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_DIR = ROOT / "notebooks"
 SUMMARY_CSV = ROOT / "results" / "summary.csv"
@@ -62,6 +64,12 @@ def _canonical_metrics() -> dict[str, float]:
 
 
 class NotebookOutputTest(unittest.TestCase):
+    def test_notebooks_validate_with_nbformat(self) -> None:
+        for name in NOTEBOOKS:
+            path = NOTEBOOK_DIR / name
+            notebook = nbformat.read(path, as_version=4)
+            nbformat.validate(notebook)
+
     def test_notebooks_are_executed_and_aggregate_only(self) -> None:
         for name in NOTEBOOKS:
             path = NOTEBOOK_DIR / name
