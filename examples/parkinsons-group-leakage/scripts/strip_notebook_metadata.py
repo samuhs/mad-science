@@ -11,6 +11,8 @@ from pathlib import Path
 
 CELL_META_DROP = ("execution", "widgets", "collapsed", "scrolled", "lines_to_next_cell")
 NOTEBOOK_META_DROP = ("widgets", "varInspector", "celltoolbar")
+# display_data and execute_result require metadata. stream and error forbid it.
+OUTPUTS_REQUIRING_METADATA = ("display_data", "execute_result")
 
 
 def strip(path: Path) -> None:
@@ -27,7 +29,12 @@ def strip(path: Path) -> None:
         for key in CELL_META_DROP:
             cell_meta.pop(key, None)
         for output in cell.get("outputs", []):
-            if isinstance(output, dict):
+            if not isinstance(output, dict):
+                continue
+            if output.get("output_type") in OUTPUTS_REQUIRING_METADATA:
+                if not isinstance(output.get("metadata"), dict):
+                    output["metadata"] = {}
+            else:
                 output.pop("metadata", None)
     path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
