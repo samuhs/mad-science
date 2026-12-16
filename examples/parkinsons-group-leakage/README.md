@@ -59,6 +59,28 @@ saved summary.
 On a machine that already has Python 3.13, `unar` (or `7z`), and the pins in
 `requirements.txt`: `make run` does the same steps.
 
+## Notebooks: exploration -> experiment -> review -> promotion
+
+The script is the final version. The notebooks are the phases before it:
+
+`/hypothesys` -> `/to-doc` -> `/experiment-pipeline` -> `/let-it-rip` (notebooks) -> `/exp-review` -> `run_experiment.py`
+
+| Notebook | Phase |
+|---|---|
+| [`notebooks/01_exploration.ipynb`](notebooks/01_exploration.ipynb) | Expectation, then the table. `/data-audit` ends at Fix-before-modeling (96.5% of naive test recordings have their subject in train). |
+| [`notebooks/02_experiment.ipynb`](notebooks/02_experiment.ipynb) | Pre-registered contract, one-seed fits, nearest-neighbour check (60.3% vs 0.0%). The one-seed scores are not canonical. |
+| [`notebooks/03_review_and_promotion.ipynb`](notebooks/03_review_and_promotion.ipynb) | Paired intervals from `results/summary.json`, `/exp-review` and `/eval-rigor` verdicts, and which code moved into the scripts. |
+
+Re-execute all three inside Docker, including the UCI download:
+
+```bash
+make notebooks
+```
+
+That target is local. CI does not download the dataset and does not execute the notebooks. `tests/test_notebooks_no_raw_data.py` only scans the committed notebook JSON.
+
+Notebook 02 uses seed 42 alone so the exploration stays short. Cite `results/summary.csv` (HGB ROC AUC 0.958 vs 0.885, gap +0.073; logistic regression gap +0.080). The last cell of notebook 03 prints those CSV metrics as one JSON object.
+
 ## What was measured
 
 Ten repeats (seeds 42 through 51), each a 5-fold out-of-fold score.
@@ -141,7 +163,8 @@ subject's group.
 | [`docs/experiments-doc/2026-12-16_row-split-inflates-parkinsons-auc.md`](docs/experiments-doc/2026-12-16_row-split-inflates-parkinsons-auc.md) | `/hypothesys` outcome, written up by `/to-doc` |
 | [`docs/experiments-pipeline/parkinsons-group-leakage.md`](docs/experiments-pipeline/parkinsons-group-leakage.md) | `/experiment-pipeline` |
 | [`docs/data-audit/2026-12-16_parkinsons-voice.md`](docs/data-audit/2026-12-16_parkinsons-voice.md) | `/data-audit` |
-| `download_data.py`, `run_experiment.py`, `mechanism_check.py` | `/let-it-rip` (scripts, so the summary can be screen-recorded) |
+| [`notebooks/`](notebooks/) | `/let-it-rip` exploration and experiment, then review |
+| `download_data.py`, `run_experiment.py`, `mechanism_check.py` | Final version promoted from the notebooks |
 | [`docs/exp-review/2026-12-16_parkinsons-group-leakage.md`](docs/exp-review/2026-12-16_parkinsons-group-leakage.md) | `/exp-review` |
 | [`docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md`](docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md) | `/eval-rigor` |
 

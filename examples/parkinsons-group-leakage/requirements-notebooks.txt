@@ -1,0 +1,6 @@
+# Notebook execution stack for `make notebooks`. Installed with requirements.txt
+# in the Docker image. Direct pins; the image build resolves their closure.
+jupyter==1.1.1
+nbconvert==7.18.0
+matplotlib==3.11.2
+ipykernel==7.4.0
