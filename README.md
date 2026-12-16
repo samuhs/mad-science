@@ -1,9 +1,11 @@
 # mad-science
 
 [![skills.sh](https://skills.sh/b/samuhs/mad-science)](https://skills.sh/samuhs/mad-science)
+[![GitHub Release](https://img.shields.io/github/v/release/samuhs/mad-science)](https://github.com/samuhs/mad-science/releases)
 [![validate](https://github.com/samuhs/mad-science/actions/workflows/validate.yml/badge.svg)](https://github.com/samuhs/mad-science/actions/workflows/validate.yml)
 [![examples](https://github.com/samuhs/mad-science/actions/workflows/examples.yml/badge.svg)](https://github.com/samuhs/mad-science/actions/workflows/examples.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[Changelog](CHANGELOG.md)
 
 > **Hypothesis-driven data science** skills for coding agents (Claude Code, Codex,
 > GitHub Copilot, Cursor, Gemini CLI and more). They take a raw idea all the way to
