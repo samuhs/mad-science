@@ -12,6 +12,8 @@ import re
 import unittest
 from pathlib import Path
 
+import nbformat
+
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_DIR = ROOT / "notebooks"
 SUMMARY_CSV = ROOT / "results" / "summary.csv"
@@ -83,6 +85,16 @@ class NotebookOutputTest(unittest.TestCase):
                 for text in _output_texts(cell):
                     self._assert_aggregate_only(name, count, text)
             self.assertEqual(counts, list(range(1, len(counts) + 1)), name)
+
+    def test_notebooks_pass_nbformat_validation(self) -> None:
+        errors: list[str] = []
+        for name in NOTEBOOKS:
+            notebook = nbformat.read(NOTEBOOK_DIR / name, as_version=4)
+            try:
+                nbformat.validate(notebook)
+            except nbformat.ValidationError as exc:
+                errors.append(f"{name}: {exc}")
+        self.assertEqual(errors, [], "\n".join(errors))
 
     def test_review_notebook_ends_with_summary_csv_metrics(self) -> None:
         notebook = json.loads(
