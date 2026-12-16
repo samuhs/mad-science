@@ -6,16 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
-currently declare `version: 0.1.0`. No version has been tagged or released yet.
+currently declare `version: 1.0.0`. No version has been tagged or released yet.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-16
 
 ### Added
 
 - `examples/parkinsons-group-leakage`: a runnable demonstration that a row-wise split of the UCI Parkinson's voice recordings leaks subject identity, and that `/data-audit` blocks that split.
 - `.github/workflows/examples.yml`: CI builds the Parkinson's example image and checks `--summary-only` offline (80 columns, no ANSI color, figures match `results/summary.csv`).
+- `docs/assets/`: a demo GIF of the Parkinson's `--summary-only` reprint (`summary.gif`, with `summary.png` as the still frame) and a nearest-neighbour mechanism figure (`mechanism_nearest_neighbour.png`, plus the `@2x` PNG and SVG).
 
-First tagged release. It packages the current state of `main` (commit `87bf8d7`, 2026-12-13).
+First tagged release. It packages the current state of `main` as of 2026-12-16.
 
 ### The skill set: 16 skills
 
