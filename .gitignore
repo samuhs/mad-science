@@ -31,3 +31,6 @@ build/
 .idea/
 .vscode/
 *.swp
+
+# Local Geist instances for docs/assets regeneration (not distributed).
+docs/assets/fonts/
