@@ -20,3 +20,5 @@ jobs:
         run: |
           python3 -m pytest skills/notify-gchat-human-wait/scripts/tests -q
           python3 skills/experiment-graph/scripts/test_model.py
+      - name: Release checks
+        run: python3 -m pytest scripts/tests -q
