@@ -1,0 +1,13 @@
+dataset,model,metric,protocol,estimate,ci_low,ci_high,gap,gap_ci_low,gap_ci_high
+uci_parkinsons_disease_classification,dummy_prior,roc_auc,naive,0.496163,0.482515,0.509606,0.005638,-0.022927,0.036149
+uci_parkinsons_disease_classification,dummy_prior,roc_auc,honest,0.490525,0.465774,0.515532,0.005638,-0.022927,0.036149
+uci_parkinsons_disease_classification,dummy_prior,balanced_accuracy,naive,0.500000,0.500000,0.500000,0.000000,0.000000,0.000000
+uci_parkinsons_disease_classification,dummy_prior,balanced_accuracy,honest,0.500000,0.500000,0.500000,0.000000,0.000000,0.000000
+uci_parkinsons_disease_classification,logistic_regression,roc_auc,naive,0.874938,0.842797,0.907078,0.080353,0.058258,0.103684
+uci_parkinsons_disease_classification,logistic_regression,roc_auc,honest,0.794585,0.746457,0.842805,0.080353,0.058258,0.103684
+uci_parkinsons_disease_classification,logistic_regression,balanced_accuracy,naive,0.780485,0.743358,0.817411,0.070689,0.051477,0.090216
+uci_parkinsons_disease_classification,logistic_regression,balanced_accuracy,honest,0.709796,0.665854,0.756465,0.070689,0.051477,0.090216
+uci_parkinsons_disease_classification,hist_gradient_boosting,roc_auc,naive,0.957673,0.940623,0.972983,0.072865,0.051105,0.096845
+uci_parkinsons_disease_classification,hist_gradient_boosting,roc_auc,honest,0.884808,0.846732,0.919464,0.072865,0.051105,0.096845
+uci_parkinsons_disease_classification,hist_gradient_boosting,balanced_accuracy,naive,0.832159,0.792772,0.870287,0.092071,0.070478,0.114005
+uci_parkinsons_disease_classification,hist_gradient_boosting,balanced_accuracy,honest,0.740088,0.692833,0.786583,0.092071,0.070478,0.114005
