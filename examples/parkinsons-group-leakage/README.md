@@ -9,6 +9,8 @@ split. An entity-disjoint split does not.
 medical device, and not evidence that any person has or does not have
 Parkinson's disease.**
 
+Article: [`docs/article/article.md`](docs/article/article.md).
+
 ## Run
 
 Docker is the supported path. The image is Python 3.13 and installs `unar`
@@ -167,6 +169,7 @@ subject's group.
 | `download_data.py`, `run_experiment.py`, `mechanism_check.py` | Final version promoted from the notebooks |
 | [`docs/exp-review/2026-12-16_parkinsons-group-leakage.md`](docs/exp-review/2026-12-16_parkinsons-group-leakage.md) | `/exp-review` |
 | [`docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md`](docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md) | `/eval-rigor` |
+| [`docs/article/article.md`](docs/article/article.md) | `/to-article` |
 
 ## Data and license
 
