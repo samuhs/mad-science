@@ -129,6 +129,17 @@ notebook is reviewed before moving on. The discipline underneath is
 `/expectation-driven-science`: write the expectation before trusting the data, the
 way TDD does for code.
 
+## Examples
+
+Worked examples live in [`examples/`](examples/). They are not skills. Each
+folder keeps the flow's artifacts (`docs/experiments-doc/`,
+`docs/experiments-pipeline/`, `docs/data-audit/`, `docs/eval-rigor/`) and a
+pinned command that reruns the numbers.
+
+| Example | What it shows |
+|---|---|
+| [`parkinsons-group-leakage`](examples/parkinsons-group-leakage/) | On the UCI Parkinson's voice recordings, a row-wise split puts the same subject in train and test. `/data-audit` is the gate that blocks it. |
+
 ## Skill catalogue
 
 > **Source of truth:** [`skills/what-i-do/SKILL.md`](skills/what-i-do/SKILL.md).
@@ -252,6 +263,8 @@ skills/
 scripts/
 ├── validate_plugin.py   # validates skills, catalogue and manifests
 └── release_check.py     # version and changelog gates for the release workflow
+examples/
+└── parkinsons-group-leakage/  # runnable subject-leakage demonstration
 ```
 
 ## Contributing (governance)

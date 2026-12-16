@@ -1,0 +1,20 @@
+# Dataset download and extract. Never commit the zip, the rar, or the CSV.
+data/
+*.zip
+*.rar
+*.7z
+/pd_speech_features.csv
+
+# Any other CSV (prediction dumps, folds) stays out of git.
+*.csv
+
+# Aggregate metric tables are the only CSV exception.
+!results/summary.csv
+!results/mechanism_check.csv
+
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+*.npy
+*.npz
