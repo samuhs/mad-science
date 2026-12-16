@@ -2,6 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/samuhs/mad-science)](https://skills.sh/samuhs/mad-science)
 [![validate](https://github.com/samuhs/mad-science/actions/workflows/validate.yml/badge.svg)](https://github.com/samuhs/mad-science/actions/workflows/validate.yml)
+[![examples](https://github.com/samuhs/mad-science/actions/workflows/examples.yml/badge.svg)](https://github.com/samuhs/mad-science/actions/workflows/examples.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > **Hypothesis-driven data science** skills for coding agents (Claude Code, Codex,
@@ -135,6 +136,9 @@ Worked examples live in [`examples/`](examples/). They are not skills. Each
 folder keeps the flow's artifacts (`docs/experiments-doc/`,
 `docs/experiments-pipeline/`, `docs/data-audit/`, `docs/eval-rigor/`) and a
 pinned command that reruns the numbers.
+[`.github/workflows/examples.yml`](.github/workflows/examples.yml) builds the
+Parkinson's image and checks the offline `--summary-only` summary: 80 columns,
+no color, and figures read from `results/summary.csv`.
 
 | Example | What it shows |
 |---|---|
@@ -261,8 +265,10 @@ skills/
     ├── references/      # supporting material (optional)
     └── scripts/         # executable support + tests (optional)
 scripts/
-├── validate_plugin.py   # validates skills, catalogue and manifests
-└── release_check.py     # version and changelog gates for the release workflow
+├── validate_plugin.py         # validates skills, catalogue and manifests
+├── release_check.py           # version and changelog gates for the release workflow
+├── check_example_summary.py   # compares --summary-only text to results/summary.csv
+└── example_offline_probe.py   # container probe: no TTY, no route to the UCI archive
 examples/
 └── parkinsons-group-leakage/  # runnable subject-leakage demonstration
 ```

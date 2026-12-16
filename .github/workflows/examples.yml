@@ -1,0 +1,72 @@
+name: examples
+
+on:
+  pull_request:
+    paths:
+      - "examples/**"
+      - ".github/workflows/examples.yml"
+      - "scripts/check_example_summary.py"
+      - "scripts/example_offline_probe.py"
+  push:
+    branches: [main]
+    paths:
+      - "examples/**"
+      - ".github/workflows/examples.yml"
+      - "scripts/check_example_summary.py"
+      - "scripts/example_offline_probe.py"
+
+# Layer cache via buildx type=gha needs actions:write. This token stays
+# contents:read, so the image is built without that cache.
+permissions:
+  contents: read
+
+jobs:
+  parkinsons-group-leakage:
+    name: Parkinson's summary smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Example tests
+        run: |
+          pip install pytest
+          python -m pytest examples/parkinsons-group-leakage/tests -q
+
+      - name: Build example image
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if docker build --tag parkinsons-group-leakage:ci examples/parkinsons-group-leakage; then
+              exit 0
+            fi
+            echo "docker build failed (attempt ${attempt})"
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 20
+          done
+
+      - name: Confirm the container cannot reach UCI
+        run: |
+          set -euo pipefail
+          docker run --rm --network none -e NO_COLOR=1 -i \
+            parkinsons-group-leakage:ci python - \
+            < scripts/example_offline_probe.py
+
+      - name: Summary without network
+        run: |
+          set -euo pipefail
+          docker run --rm --network none -e NO_COLOR=1 \
+            parkinsons-group-leakage:ci \
+            python run_experiment.py --summary-only \
+            | tee "$RUNNER_TEMP/parkinsons-summary.txt"
+
+      - name: Check width, color, and summary.csv
+        run: python3 scripts/check_example_summary.py "$RUNNER_TEMP/parkinsons-summary.txt"
