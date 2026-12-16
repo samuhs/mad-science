@@ -10,6 +10,7 @@ declare `version: 1.0.0`. [1.0.0] was released on 2026-12-16.
 
 ## [Unreleased]
 
+- Fixed notebooks in `examples/parkinsons-group-leakage/notebooks/` failing nbformat validation; examples CI now validates notebook schema.
 - Added `CITATION.cff` (Citation File Format 1.2.0) for citing this repository.
 - Added `examples/parkinsons-group-leakage/notebooks/`: exploration, experiment, and review notebooks that carry the phases before `run_experiment.py`. Committed outputs are aggregates only.
 
