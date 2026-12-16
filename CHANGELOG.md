@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
-currently declare `version: 1.0.0`. No version has been tagged or released yet.
+declare `version: 1.0.0`. [1.0.0] was released on 2026-12-16.
 
 ## [1.0.0] - 2026-12-16
 
@@ -106,3 +106,5 @@ Initial commit `8b35743`, the fix `613c0e4`, and PR #1.
 ### Fixed
 
 - The `experiment-graph` description had an unquoted `: `, which made its frontmatter invalid YAML, so strict parsers such as skills.sh could not read the skill. The validator now rejects that pattern. (`613c0e4`, documented in #1)
+
+[1.0.0]: https://github.com/samuhs/mad-science/releases/tag/v1.0.0
