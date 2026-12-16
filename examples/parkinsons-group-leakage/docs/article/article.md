@@ -12,7 +12,7 @@ to the table without a TeX build.
 ## Abstract
 
 We measured how a recording-level cross-validation split inflates
-discrimination on the UCI Parkinson's Disease Classification, CC BY 4.0.
+discrimination on the UCI Parkinson's Disease Classification dataset [4].
 The table holds 756 sustained vowel recordings from 252 subjects, three
 recordings each. We scored the same models under `StratifiedKFold` on rows
 and under `StratifiedGroupKFold` on subject id, using ten repeats with seeds
@@ -25,7 +25,6 @@ moves in the same direction: 0.875 versus 0.795, gap +0.080 [+0.058, +0.104].
 A nearest-neighbour check finds the same subject for 60.3% of row-split test
 recordings and for 0.0% under the group split. The data-audit gate stops the
 row split, because 96.5% of its test recordings have their subject in train.
-methodology demo, not a diagnostic tool.
 
 ## Keywords
 
@@ -94,7 +93,7 @@ through 51, the same seeds as the row split (`config.py`).
 
 ## Method
 
-We used the UCI Parkinson's Disease Classification table, CC BY 4.0 [4].
+We used the UCI Parkinson's Disease Classification dataset [4].
 `download_data.py` checks the zip SHA-256
 `f161da296e4d6adbf8cc2f5d78c9b9c924f7dcd290b6f4c27424841df644e991` and the
 inner RAR SHA-256
@@ -132,7 +131,7 @@ draw is the mean of the ten repeat scores on that draw. The same draws are
 used for both protocols. The interval is the 2.5 and 97.5 percentiles with
 the linear method (`results/summary.json`, field `bootstrap`). The script
 `run_experiment.py` is the run that wrote `results/summary.csv`. It recorded
-a runtime of 373.3018358940001 seconds.
+a runtime of about 373 s.
 
 The mechanism check asks a separate question. For each test recording, after
 a `StandardScaler` fit on the training fold, is the nearest training
@@ -172,7 +171,7 @@ The HistGradientBoosting ROC AUC gap is positive in 10 of 10 repeats
 `n_positive` 10). The logistic regression ROC AUC gap is positive in 10 of
 10 repeats (`models.logistic_regression.roc_auc.gap`, `n_positive` 10).
 The recorded one-sided bootstrap probability for each of those two gaps is
-0.0004997501249375312.
+≈ 0.0005.
 
 Figure 1 is the terminal summary of that same run.
 
@@ -181,19 +180,17 @@ Figure 1 is the terminal summary of that same run.
 Figure 1. Canonical terminal summary. Source file:
 `docs/assets/summary.png`.
 
-`results/mechanism_check.csv` records
-`same_subject_nearest_neighbour_pct` of 60.304233 on the naive protocol and
-0.000000 on the honest protocol. Rounded to one decimal place for display,
-those rates are 60.3% and 0.0%. Figure 2 plots that pair.
+`results/mechanism_check.csv` records a same-subject nearest-neighbour rate
+of 60.3% on the naive protocol and 0.0% on the honest protocol. Figure 2
+plots that pair.
 
 ![Same-subject nearest training neighbour, naive versus honest](../../../../docs/assets/mechanism_nearest_neighbour.svg)
 
 Figure 2. Mechanism check. Source file:
 `docs/assets/mechanism_nearest_neighbour.svg`.
 
-On the row split, the fraction of test recordings whose subject also appears
-in train is 0.9650793650793651 (`results/summary.json`, `split_audit.naive`).
-The data-audit report states that rate as 96.5%. The honest fraction is 0.0.
+On the row split, 96.5% of test recordings have their subject in train
+(`results/summary.json`, `split_audit.naive`). The honest fraction is 0.0.
 
 The dummy prior balanced accuracy is 0.500 on both protocols. Its ROC AUC
 stays within 0.01 of 0.5 (Table 1).
@@ -234,7 +231,7 @@ changing only the splitter. The mad-science gate stops the row split first:
 their subject in train, and the later rigor check accepts the gap only
 against the pre-registered +0.02 bar. The honest numbers are the ones the
 contract allows. They remain a statement about cross-validation on
-UCI Parkinson's Disease Classification, CC BY 4.0, not a diagnostic result.
+the UCI Parkinson's Disease Classification dataset [4], not a diagnostic result.
 
 A later study that wants a clinical reading needs an external cohort and a
 decision threshold chosen without looking at that cohort's labels. This
