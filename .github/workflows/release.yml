@@ -1,0 +1,54 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to check, with the leading v (for example v0.1.0). Dry run: no release is created."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      RELEASE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify manifest versions
+        run: python3 scripts/release_check.py --tag "$RELEASE_TAG" --only versions
+
+      - name: Plugin packaging
+        run: python3 scripts/validate_plugin.py
+
+      - name: Extract changelog
+        run: |
+          set -eu
+          args=(--tag "$RELEASE_TAG" --only changelog --notes-file release-notes.md)
+          if [ "$RELEASE_DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/release_check.py "${args[@]}"
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create "$RELEASE_TAG" \
+            --title "$RELEASE_TAG" \
+            --notes-file release-notes.md \
+            --verify-tag
