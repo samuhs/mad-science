@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use mad-science, please cite it as below."
+type: software
+title: "mad-science: hypothesis-driven data science skills for coding agents"
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+abstract: "16 Agent Skills for Claude Code, Codex, Copilot, Cursor and Gemini CLI that make agents follow the scientific method in data science."
+authors:
+  - given-names: Samuel Henrique
+    family-names: Silva
+repository-code: "https://github.com/samuhs/mad-science"
+url: "https://skills.sh/samuhs/mad-science"
+keywords:
+  - agent-skills
+  - data-science
+  - machine-learning
+  - scientific-method
+  - reproducibility
+  - data-leakage
+  - hypothesis-testing

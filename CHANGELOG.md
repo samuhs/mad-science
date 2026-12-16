@@ -8,6 +8,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
 declare `version: 1.0.0`. [1.0.0] was released on 2026-12-16.
 
+## [Unreleased]
+
+- Added `CITATION.cff` (Citation File Format 1.2.0) for citing this repository.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
