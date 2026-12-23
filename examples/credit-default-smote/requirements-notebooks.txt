@@ -1,0 +1,6 @@
+# Notebook stack for `make notebooks`. Installed with requirements.txt.
+jupyter==1.1.1
+nbconvert==7.18.0
+nbformat==5.11.1
+matplotlib==3.11.2
+ipykernel==7.4.0

@@ -1,0 +1,9 @@
+# Direct pins for the canonical run.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.10.0
+imbalanced-learn==0.14.2
+sklearn-compat==0.1.7
+joblib==1.6.0
+xlrd==2.0.2
