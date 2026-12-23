@@ -9,11 +9,11 @@ Every chart is **evidence**: it answers a question the experiment asks. Follow t
 
 ## Steps
 
-1. **State the question and the expectation.** In the Markdown cell above the plot, write the question and what you expect to see. Skip the chart when no answer to the question would change a conclusion or a next step; use a table when the reader needs a few exact values.
+1. **State the question and the expectation.** In the Markdown cell above the plot, write the question and what you expect to see. Skip the chart when no answer to the question would change a conclusion or a next step, or when another chart already answers it. Two or three exact values go in the text or a table; to earn a chart, show what is behind them (folds, seeds, subjects). When the result is already known, take the expectation from the experiment doc and say so.
 2. **Choose the form** from the table below, placing the comparison that matters on a shared position axis.
 3. **Plot it**, applying *Honesty*, *Colour and text* and *Python*.
 4. **Render and look at the image itself**, not only the code. Fix it until every item in *Done when* holds.
-5. **Record the reading.** Below the plot, state what it shows, with the number, and whether it matches the expectation. A mismatch is a finding: investigate it before moving on.
+5. **Record the reading.** Below the plot, state what it shows, quoting numbers a cell prints, and whether it matches the expectation. A mismatch is a finding: investigate it before moving on.
 
 ## Choose the form
 
@@ -50,38 +50,44 @@ Position is read most precisely, then length, then area and angle, then colour i
 
 - Each colour carries a meaning, and a model or class keeps the same colour across the whole notebook.
 - Categories: `"colorblind"`. Ordered values: `"viridis"` or `"cividis"`. Values around a midpoint: `"vlag"` with `center=` set.
-- Highlight the series that carries the message and draw the context in grey.
+- When colour is not already encoding a condition, highlight the series that carries the message and draw the context in grey. When it is, colour the compared condition and put the rest on position.
+- Pair colour with marker shape or line style, and choose colours of different lightness, so the chart survives greyscale.
 - Label series directly when there is room; otherwise order the legend like the marks.
-- The title states the finding once it is confirmed; axes carry name and unit.
+- The title states the finding; axes carry name and unit.
 
 ## Python
 
-- Use the Axes interface: `fig, ax = plt.subplots(layout="constrained")`, and pass `ax=ax` to seaborn. `layout="constrained"` replaces `tight_layout()`; calling both turns it off.
-- Set the style once, at the top of the notebook, with `sns.set_theme(...)`.
-- Compute the numbers quoted in titles and annotations from the data, so a rerun keeps them true.
-- One chart per cell. A chart drawn twice becomes a function that takes `ax`.
+- Use the plotting library the project already pins. The names in the table are seaborn's; with matplotlib alone, build the same form from `ax.plot`, `ax.errorbar` and `ax.scatter`.
+- Use the Axes interface: `fig, ax = plt.subplots(layout="constrained")`, and pass `ax=ax` to seaborn. It replaces `tight_layout()`, which turns it off. It does not move `annotate` text or shorten long labels: check those in the image.
+- Set the style once, at the top of the notebook, with `sns.set_theme(...)` or `plt.rcParams.update(...)`.
+- Compute the numbers and the verdict words ("clears", "beats") in titles and annotations from the data, so a rerun keeps them true.
+- One question per cell; panels that answer it together count as one chart. A chart or style used twice becomes a function that takes `ax`, in a module when notebooks share it.
 - Save report figures from code: PDF or SVG for papers, PNG at `dpi=300` elsewhere.
 
 ```python
-# folds: one row per (model, CV fold), with columns "model" and "auc"
-means = folds.groupby("model")["auc"].mean().sort_values(ascending=False)
-best = means.index[0]
-colors = {m: "#0072B2" if m == best else "0.6" for m in means.index}
-
-fig, ax = plt.subplots(figsize=(6, 2.8), layout="constrained")
-sns.stripplot(data=folds, x="auc", y="model", hue="model", order=means.index,
-              palette=colors, alpha=0.5, legend=False, ax=ax)
-sns.pointplot(data=folds, x="auc", y="model", order=means.index, errorbar="sd",
-              color="black", linestyle="none", markers="D", markersize=5, ax=ax)
-ax.set_title(f"{best}: +{means[best] - means['Baseline']:.2f} mean AUC over baseline", loc="left")
-ax.set(xlabel="ROC AUC (dots: CV folds; diamond: mean ± 1 SD)", ylabel="")
-sns.despine(ax=ax)
+# gaps: {model: {"estimate", "ci_low", "ci_high"}}, paired difference vs. the baseline
+# MIN_GAIN: minimum meaningful gain from the experiment doc
+fig, ax = plt.subplots(figsize=(7, 2.8), layout="constrained")
+for row, (model, g) in enumerate(gaps.items()):
+    ax.errorbar(g["estimate"], row, fmt="D", capsize=3, color="black" if row == 0 else "0.5",
+                xerr=[[g["estimate"] - g["ci_low"]], [g["ci_high"] - g["estimate"]]])
+ax.axvline(0, color="0.6", linewidth=1)
+ax.axvline(MIN_GAIN, color="black", linewidth=1, linestyle="--")
+ax.annotate(f"minimum gain {MIN_GAIN:+.2f}", (MIN_GAIN, 1), xycoords=("data", "axes fraction"),
+            xytext=(4, -2), textcoords="offset points", va="top")
+ax.set_yticks(range(len(gaps)), list(gaps))
+ax.set_ylim(len(gaps) - 0.5, -0.8)
+name, g = next(iter(gaps.items()))
+verdict = "clears" if g["ci_low"] > MIN_GAIN else "does not clear"
+ax.set_title(f"{name}: {g['estimate']:+.3f} AUC, {verdict} {MIN_GAIN:+.2f}", loc="left")
+ax.set_xlabel("Paired ROC AUC gain over baseline (bar: 95% CI)")
 ```
 
 ## Done when
 
 - [ ] The question is above the chart and the reading is below it.
 - [ ] The main comparison is readable without looking up a legend or doing arithmetic.
+- [ ] Every mark is visible: none hidden under a line, label or identical points (state the count instead).
 - [ ] Raw data or its distribution is visible, or n is stated.
 - [ ] Bars start at zero, and each interval is named.
 - [ ] Axes have names and units; no label is cut off or overlapping in the rendered image.
