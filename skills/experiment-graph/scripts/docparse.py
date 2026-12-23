@@ -17,6 +17,11 @@ _STAGE_RE = re.compile(r"^###\s+Experiment Stage\s+(\d+)\s*(?:[—:-]\s*(.*))?$"
 _EXPERIMENT_RE = re.compile(r"^####\s+Experiment\s+(\d+)")
 _FIELD_RE = re.compile(r"^\*\*([A-Za-z][A-Za-z ]*?)\*\*:\s*(.*)$")
 _ID_RE = re.compile(r"\bE(\d+)\b")
+# `Blocked by` may also spell the word out: "Experiment 3", "Experiments 4, 5 and 6".
+# Only the plural takes a list, so "Experiment 4 (5 seeds)" stays one blocker.
+_SPELLED_RE = re.compile(
+    r"\bExperiments\s+(\d+(?:\s*(?:,\s*and|,|and|&)\s*\d+)*)|\bExperiment\s+(\d+)", re.IGNORECASE
+)
 _TITLE_RE = re.compile(r"^#\s+(.*)$")
 
 # Doc claims, extracted only to be cross-checked against the real DAG.
@@ -126,6 +131,14 @@ def _collect_fields(lines: list[str]) -> dict[str, str]:
     return fields
 
 
+def _blockers_of(text: str) -> list[str]:
+    """Experiment ids named in a `Blocked by` value, unique and in order."""
+    numbers = {int(n) for n in _ID_RE.findall(text)}
+    for match in _SPELLED_RE.finditer(text):
+        numbers.update(int(n) for n in re.findall(r"\d+", match.group(0)))
+    return [f"E{n}" for n in sorted(numbers)]
+
+
 def _experiment_of(num: int, stage: int, block: list[str]) -> Experiment:
     fields = _collect_fields(block)
     blocked = _clean(fields.get("blocked by", ""))
@@ -136,7 +149,7 @@ def _experiment_of(num: int, stage: int, block: list[str]) -> Experiment:
         goals=_clean(fields.get("goals", "")),
         status=_clean(fields.get("status", "")).lower(),
         result=_clean(fields.get("result", "")),
-        blocked_by=sorted({f"E{m}" for m in _ID_RE.findall(blocked)}, key=lambda i: int(i[1:])),
+        blocked_by=_blockers_of(blocked),
     )
     if "human" in fields:
         experiment.human = _clean(fields["human"]).lower() in {"true", "yes", "sim"}

@@ -18,7 +18,8 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-import model  # noqa: E402  (path setup must precede the import)
+import docparse  # noqa: E402  (path setup must precede the import)
+import model  # noqa: E402
 
 _failures: list[str] = []
 
@@ -177,6 +178,24 @@ def test_contract_edges() -> None:
         tmp.unlink(missing_ok=True)
 
 
+def test_blocked_by_formats() -> None:
+    """Both ways of naming an experiment give the same edges."""
+    print("\n== blocked by: accepted formats ==")
+    cases = {
+        "E1, E2": ["E1", "E2"],
+        "Experiment 1": ["E1"],
+        "Experiment 10, Experiment 2": ["E2", "E10"],
+        "Experiments 4, 5 and 6": ["E4", "E5", "E6"],
+        "E1, Experiment 1, Experiment 3": ["E1", "E3"],
+        "Experiment 4 (5 seeds)": ["E4"],
+        "none": [],
+        "—": [],
+    }
+    for text, expected in cases.items():
+        block = [f"**Blocked by**: {text}"]
+        check(repr(text), docparse._experiment_of(99, 1, block).blocked_by, expected)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) > 1:
         doc = pathlib.Path(argv[1])
@@ -185,6 +204,7 @@ def main(argv: list[str]) -> int:
             return 1
         test_real_doc(doc)
     test_contract_edges()
+    test_blocked_by_formats()
 
     print()
     if _failures:
