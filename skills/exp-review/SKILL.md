@@ -1,6 +1,6 @@
 ---
 name: exp-review
-description: "Review experiment code and Jupyter notebooks on two axes in parallel sub-agents: standards (does the code follow the repo's documented coding standards?) and quality (reproducibility, fixed seeds, data leakage, security, scalability, error handling). Use when the user wants to review an experiment, notebook or ML pipeline before moving on."
+description: "Review experiment code and Jupyter notebooks on two axes in parallel sub-agents: standards (does the code follow the repo's documented coding standards?) and quality (reproducibility, fixed seeds, data leakage, security, scalability, error handling, charts). Use when the user wants to review an experiment, notebook or ML pipeline before moving on."
 ---
 
 Run the review across **two axes in parallel sub-agents**, then merge their findings into a single consolidated report:
@@ -49,11 +49,18 @@ Review the experiment notebook and supporting code against the following checkli
 * **Edge Cases & Exceptions:** Does the pipeline explicitly handle missing values (`NaN`), infinite values, empty slices, or unseen categorical levels during validation and evaluation?
 * **Structured Output & Logging:** Flag noisy, stray `print()` debugging statements and recommend concise structured summaries or `logging` for reusable modules.
 
+### 7. Charts
+Load `/data-science-charts` and check every chart against its *Done when* list. Judge the rendered image: decode the `image/png` outputs of the notebook to a temporary folder, open them, zoom into dense areas and view them in greyscale. Clipped text and hidden marks do not show in the code. A chart without a saved output is a finding.
+* **Relevance:** Does each chart answer a question stated above it, and does the reading below it match both the image and the printed numbers? Suggest removing charts that repeat another one.
+* **Expectation:** Does the expectation come from the experiment doc, or say that it was written after the result was known?
+* **Evidence:** Does the main claim of the experiment have a chart that shows its uncertainty, or a stated reason for a table instead?
+* **Severity:** A chart is a blocker when a reader who sees only the image would conclude something the data does not support (e.g., bars that do not start at zero, compared panels whose rendered ranges differ, a title the data contradicts). Any other failed chart check is **should fix**, including a main claim without its uncertainty and a reading that cites something the image does not show.
+
 ## Output Format
 
-For every review, consolidate both parallel sub-agent axes into one report with the following sections:
+For every review, consolidate both parallel sub-agent axes into one report with the following sections. Cite the notebook and cell id of each finding.
 1. **Executive Summary:** A brief assessment of the experiment's validity, reproducibility, and readiness to proceed.
 2. **Standards Findings:** Violations or deviations from the repository's documented coding standards and conventions.
-3. **Critical Issues (Blockers):** Data leakage, reproducibility failures (broken top-to-bottom execution, unfixed seeds), or security flaws.
-4. **Refactoring & Quality Suggestions:** Specific recommendations for modularity, scalability, notebook hygiene, and robustness, including concrete examples.
-5. **Approval Status:** State clearly whether the experiment is **"Approved to Proceed"**, **"Requires Minor Revisions"**, or **"Needs Major Refactoring"**.
+3. **Critical Issues (Blockers):** Data leakage, reproducibility failures (broken top-to-bottom execution, unfixed seeds), security flaws, or misleading charts. Leakage in a labelled negative control is not a blocker while its scores are kept out of the conclusion.
+4. **Refactoring & Quality Suggestions:** Specific recommendations for modularity, scalability, notebook hygiene, robustness, and charts, including concrete examples. Mark each one **should fix** (it fails a check above) or **optional** (polish). For charts, include one row per chart: notebook and cell id, whether the reading matches, and the verdict.
+5. **Approval Status:** State clearly whether the experiment is **"Approved to Proceed"**, **"Requires Minor Revisions"**, or **"Needs Major Refactoring"**. Any blocker means Major, any "should fix" means Minor, and only optional items means Approved. Say whether the notebook was executed or judged from its saved outputs.

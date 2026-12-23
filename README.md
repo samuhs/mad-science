@@ -44,7 +44,8 @@ discipline:
 - **Small, tracked slices.** `/experiment-pipeline` splits the work into
   experiments with status and dependencies, so nothing runs out of order.
 - **A review gate.** `/exp-review` checks every notebook for reproducibility
-  (fixed seeds, pinned dependencies), security, data leakage and code quality.
+  (fixed seeds, pinned dependencies), security, data leakage, misleading
+  charts and code quality.
 - **Paper-ready output.** `/to-article` turns the results into a structured
   scientific article.
 
@@ -190,7 +191,7 @@ no color, and figures read from `results/summary.csv`.
 |---|---|---|
 | `/expectation-driven-science` | The *hypothesis → prediction → verification* discipline (TDD for science). | Guiding any analysis/model driven by explicit expectations. |
 | `/developing-data-science-notebooks` | Production-grade notebook practices (structure, modularization, reproducibility). | Creating, refactoring or reviewing notebooks. |
-| `/data-science-charts` | Guidelines for relevant, honest and readable charts in Python (question first, chart choice, uncertainty, colour). | Any plot; `/let-it-rip` loads it before the first one. |
+| `/data-science-charts` | Guidelines for relevant, honest and readable charts in Python (question first, chart choice, uncertainty, colour). | Any plot; `/let-it-rip` loads it before the first one, and `/exp-review` checks against it. |
 | `/literature-research` | Researches high-trust primary sources and saves the findings as Markdown in the repo. | Before or alongside the hypothesis, to anchor it in the state of the art. |
 | `/to-article` | Generates, structures or reviews a scientific-technical article from results and docs. | When experiment results are ready to become a paper. |
 
