@@ -109,3 +109,17 @@ Apply the pre-registered rule. Do not move the +0.02 bar.
 **Status**: completed
 **Blocked by**: Experiment 8
 **Result**: Hypothesis supported. The row split inflates AUC by more than the pre-registered +0.02. This is not a diagnostic claim.
+
+### Experiment Stage 4
+
+Make the notebook charts carry the evidence. No refit of the canonical run, no new metric, no change to the +0.02 bar.
+
+#### Phase 6
+
+#### Experiment 10
+
+**title**: Rework the notebook charts with `/data-science-charts`
+**Goals**: Every chart in `notebooks/` meets the skill's *Done when* list. The primary result (naive and honest scores, and the paired gap with its 95% interval against +0.02) is readable from a chart in notebook 03. All printed numbers stay equal to the committed ones, and `results/` is unchanged.
+**Status**: completed
+**Blocked by**: Experiment 9
+**Result**: Notebook 03 now has a chart of the primary result: naive and honest ROC AUC per model, and the paired gap with its 95% interval against +0.02 (HGB +0.073 [+0.051, +0.097]). The repeat-gap bars became dots on one shared axis. The two-bar charts in notebooks 01 and 02 became dots per fold and per repeat: naive subject overlap was 90.1% to 100.0% in the 50 folds, and the naive same-subject neighbour rate was 57.7% to 63.8% in the ten repeats. The neighbour chart in notebook 03 repeated the one in notebook 02 and was dropped. All expectations matched. Previously printed numbers and `results/` are unchanged.
