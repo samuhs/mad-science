@@ -16,6 +16,7 @@ from config import (
     MIN_GAIN,
     N_BOOTSTRAP,
     N_JOBS,
+    N_SPLITS,
     RESULTS_DIR,
     SEEDS,
     SUMMARY_CSV,
@@ -40,8 +41,8 @@ def verdict(low: float, high: float) -> str:
 def format_summary(payload: dict) -> str:
     lines = [
         "Credit default: does SMOTE improve the ranking?",
-        f"{payload['n_clients']} clients, {100 * payload['default_rate']:.1f}% default. Mean of 5x5-fold.",
-        "95% CI: paired client bootstrap, 2000 resamples.",
+        f"{payload['n_clients']} clients, {100 * payload['default_rate']:.1f}% default. Mean of {len(payload['seeds'])}x{N_SPLITS}-fold.",
+        f"95% CI: paired client bootstrap, {payload['n_bootstrap']} resamples.",
     ]
     for model, label in MODEL_LABELS.items():
         arms = payload["main"][model]
@@ -277,6 +278,8 @@ def main() -> None:
         RESULTS_DIR.mkdir(exist_ok=True)
         SUMMARY_JSON.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
         write_csv(payload)
+    if not SUMMARY_JSON.exists():
+        raise SystemExit("No saved results. Run the experiment before --summary-only.")
     sys.stdout.write(format_summary(json.loads(SUMMARY_JSON.read_text(encoding="utf-8"))))
 
 

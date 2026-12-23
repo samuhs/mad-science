@@ -70,3 +70,37 @@ jobs:
 
       - name: Check width, color, and summary.csv
         run: python3 scripts/check_example_summary.py "$RUNNER_TEMP/parkinsons-summary.txt"
+
+  credit-default-smote:
+    name: Credit default summary smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build example image
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if docker build --tag credit-default-smote:ci examples/credit-default-smote; then
+              exit 0
+            fi
+            echo "docker build failed (attempt ${attempt})"
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 20
+          done
+
+      - name: Confirm the container cannot reach UCI
+        run: |
+          set -euo pipefail
+          docker run --rm --network none -e NO_COLOR=1 -i \
+            credit-default-smote:ci python - \
+            < scripts/example_offline_probe.py
+
+      - name: Tests and summary without network
+        run: |
+          docker run --rm --network none -e NO_COLOR=1 \
+            credit-default-smote:ci make test summary
