@@ -21,6 +21,7 @@ declare `version: 1.1.0`. [1.1.0] was released on 2026-12-23.
 
 ### Fixed
 
+- `/experiment-graph` reads dependencies written as `Experiment 3`, not only `E3`. Before, it drew those experiments with no edges and gave no warning. `/experiment-pipeline` now states the id format.
 - The Parkinson's example checks the SHA-256 of the CSV on every load. Before, an edited CSV with the right shape was accepted.
 
 ## [1.1.0] - 2026-12-23

@@ -27,7 +27,7 @@ Then show the workflow order to the user, broken down as a numbered list in this
 **title**: short descriptive name
 **Goals**: Experiment goals and the metric that will be checked.
 **Status**: Control tag for the experiment; tell the user whether it is **not-implemented**, **waiting-to-run**, **running**, or **completed**.
-**Blocked by**: Which other experiments (if any) must complete first.
+**Blocked by**: Which other experiments (if any) must complete first, by id (`E1, E2`), or `—` for none. `/experiment-graph` draws its edges from these ids.
 **Result**: When status is **completed**, write here a short text about the result of experiment. 
 
 </vertical-slice-rules>

@@ -32,7 +32,7 @@ Optional, per experiment:
 | `title` | Markdown emphasis and backticks stripped. Used verbatim in the label. |
 | `Goals` / `Result` | Emptiness markers (`—`, `-`, `--`) normalise to `""`. `Result` may span several lines; continuations are folded into one string. |
 | `Status` | Lowercased, matched against the four literals. Anything else → `not-implemented` **and** an anomaly is recorded. |
-| `Blocked by` | `E<n>` tokens extracted by regex; sorted by number. Self-references and unknown ids are dropped (an unknown blocker is silently ignored — it cannot be an edge). |
+| `Blocked by` | `E<n>` ids, or the word spelled out (`Experiment 3`, `Experiments 4, 5 and 6`); sorted by number. Self-references and unknown ids are dropped (an unknown blocker is silently ignored — it cannot be an edge). |
 | `Human` | Present → parsed as `true`/`yes` (or Portuguese `sim`). Absent → the title heuristic applies. |
 
 ## Human work detection
