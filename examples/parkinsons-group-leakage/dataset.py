@@ -7,7 +7,15 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from config import CSV_PATH, DUPLICATE_SUBJECT_ID, N_COLUMNS, N_ROWS, N_SUBJECTS
+from config import (
+    CSV_PATH,
+    CSV_SHA256,
+    DUPLICATE_SUBJECT_ID,
+    N_COLUMNS,
+    N_ROWS,
+    N_SUBJECTS,
+)
+from download_data import sha256
 
 
 @dataclass(frozen=True)
@@ -32,6 +40,10 @@ def load_recordings(path=CSV_PATH) -> Recordings:
     if not path.exists():
         raise SystemExit(
             f"Missing {path}. Run download_data.py first (needs unar or 7z)."
+        )
+    if sha256(path) != CSV_SHA256:
+        raise SystemExit(
+            f"{path} is not the published table. Run download_data.py to extract it again."
         )
 
     frame = pd.read_csv(path, header=1)

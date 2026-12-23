@@ -166,7 +166,7 @@ subject's group.
 | [`docs/experiments-pipeline/parkinsons-group-leakage.md`](docs/experiments-pipeline/parkinsons-group-leakage.md) | `/experiment-pipeline` |
 | [`docs/data-audit/2026-12-16_parkinsons-voice.md`](docs/data-audit/2026-12-16_parkinsons-voice.md) | `/data-audit` |
 | [`notebooks/`](notebooks/) | `/let-it-rip` exploration and experiment, then review |
-| `download_data.py`, `run_experiment.py`, `mechanism_check.py` | Final version promoted from the notebooks |
+| `download_data.py`, `protocols.py`, `run_experiment.py`, `mechanism_check.py` | Final version promoted from the notebooks |
 | [`notebook_charts.py`](notebook_charts.py) and the charts in [`notebooks/`](notebooks/) | `/let-it-rip` with `/data-science-charts` |
 | [`docs/exp-review/2026-12-16_parkinsons-group-leakage.md`](docs/exp-review/2026-12-16_parkinsons-group-leakage.md) | `/exp-review` |
 | [`docs/exp-review/2026-12-23_notebook-charts.md`](docs/exp-review/2026-12-23_notebook-charts.md) | `/exp-review` of the charts |
@@ -176,12 +176,14 @@ subject's group.
 ## Data and license
 
 The recordings are not in this repository. `download_data.py` fetches the UCI
-zip and checks SHA-256 before extracting.
+zip and checks SHA-256 before extracting. `dataset.py` checks the CSV hash on
+every load.
 
 | File | SHA-256 |
 |---|---|
 | UCI zip | `f161da296e4d6adbf8cc2f5d78c9b9c924f7dcd290b6f4c27424841df644e991` |
 | Inner RAR | `0bd6e8a6d92bc537a91bf650b020098d1010feef61c7c888e0be7bb984f4b4e3` |
+| Extracted CSV | `9495d1100beaa24005ea951d4b6588186091de4c21cc45009b027f38f699b8ab` |
 
 The CSV is read with `header=1` (the first row is a feature-family banner).
 

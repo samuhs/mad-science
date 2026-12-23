@@ -12,25 +12,15 @@ import csv
 import sys
 
 import numpy as np
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
-from config import MECHANISM_CSV, N_SPLITS, RESULTS_DIR, SEEDS
+from config import MECHANISM_CSV, RESULTS_DIR, SEEDS
 from dataset import load_recordings
+from protocols import PROTOCOLS, splits
 
 
-def _splits(protocol: str, seed: int, X, y, groups):
-    if protocol == "naive":
-        folder = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=seed)
-        return folder.split(X, y)
-    folder = StratifiedGroupKFold(
-        n_splits=N_SPLITS, shuffle=True, random_state=seed
-    )
-    return folder.split(X, y, groups)
-
-
-def _same_subject_hits(X, groups, train_idx, test_idx) -> int:
+def same_subject_hits(X, groups, train_idx, test_idx) -> int:
     scaler = StandardScaler()
     train = scaler.fit_transform(X[train_idx])
     test = scaler.transform(X[test_idx])
@@ -42,13 +32,13 @@ def _same_subject_hits(X, groups, train_idx, test_idx) -> int:
 
 def run() -> dict[str, float]:
     data = load_recordings()
-    totals = {protocol: {"hits": 0, "n": 0} for protocol in ("naive", "honest")}
+    totals = {protocol: {"hits": 0, "n": 0} for protocol in PROTOCOLS}
     for seed in SEEDS:
-        for protocol in ("naive", "honest"):
-            for train_idx, test_idx in _splits(
+        for protocol in PROTOCOLS:
+            for train_idx, test_idx in splits(
                 protocol, seed, data.X, data.y, data.groups
             ):
-                hits = _same_subject_hits(data.X, data.groups, train_idx, test_idx)
+                hits = same_subject_hits(data.X, data.groups, train_idx, test_idx)
                 totals[protocol]["hits"] += hits
                 totals[protocol]["n"] += int(test_idx.size)
 
@@ -70,7 +60,7 @@ def run() -> dict[str, float]:
     with MECHANISM_CSV.open("w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["protocol", "same_subject_nearest_neighbour_pct"])
-        for protocol in ("naive", "honest"):
+        for protocol in PROTOCOLS:
             writer.writerow([protocol, f"{percents[protocol]:.6f}"])
     print(
         "Nearest train neighbour is the same subject: "

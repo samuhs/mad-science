@@ -10,6 +10,15 @@ declare `version: 1.1.0`. [1.1.0] was released on 2026-12-23.
 
 ## [Unreleased]
 
+### Changed
+
+- The Parkinson's example keeps its splitters and models in one module, `protocols.py`, used by the scripts and the notebooks. No reported number changed.
+- Notebook 03 of the example tests every support rule of the contract, and reads the `/exp-review` and `/data-audit` verdicts from their documents.
+
+### Fixed
+
+- The Parkinson's example checks the SHA-256 of the CSV on every load. Before, an edited CSV with the right shape was accepted.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
