@@ -10,6 +10,8 @@ declare `version: 1.0.0`. [1.0.0] was released on 2026-12-16.
 
 ## [Unreleased]
 
+- Added `/data-science-charts`: guidelines for relevant, honest and readable charts in Python. `/let-it-rip` loads it before writing the first plot. Sources are in `docs/literature/2026-12-23_data-science-charts-python.md`.
+- Changed the charts in the Parkinson's example notebooks to follow `/data-science-charts`. Notebook 03 now plots the primary result: the paired ROC AUC gap with its 95% interval against +0.02. No reported number changed.
 - Added `CITATION.cff` (Citation File Format 1.2.0) for citing this repository.
 - Added `examples/parkinsons-group-leakage/notebooks/`: exploration, experiment, and review notebooks that carry the phases before `run_experiment.py`. Committed outputs are aggregates only.
 - Added `examples/parkinsons-group-leakage/docs/article/article.md`: a methodology demonstration article on subject leakage in the Parkinson's voice example.

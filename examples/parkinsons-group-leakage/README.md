@@ -167,7 +167,9 @@ subject's group.
 | [`docs/data-audit/2026-12-16_parkinsons-voice.md`](docs/data-audit/2026-12-16_parkinsons-voice.md) | `/data-audit` |
 | [`notebooks/`](notebooks/) | `/let-it-rip` exploration and experiment, then review |
 | `download_data.py`, `run_experiment.py`, `mechanism_check.py` | Final version promoted from the notebooks |
+| [`notebook_charts.py`](notebook_charts.py) and the charts in [`notebooks/`](notebooks/) | `/let-it-rip` with `/data-science-charts` |
 | [`docs/exp-review/2026-12-16_parkinsons-group-leakage.md`](docs/exp-review/2026-12-16_parkinsons-group-leakage.md) | `/exp-review` |
+| [`docs/exp-review/2026-12-23_notebook-charts.md`](docs/exp-review/2026-12-23_notebook-charts.md) | `/exp-review` of the charts |
 | [`docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md`](docs/eval-rigor/2026-12-16_parkinsons-group-leakage.md) | `/eval-rigor` |
 | [`docs/article/article.md`](docs/article/article.md) | `/to-article` |
 

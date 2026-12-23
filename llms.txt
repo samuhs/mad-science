@@ -24,6 +24,7 @@ Install with `npx skills add samuhs/mad-science`, or as a plugin with `claude pl
 
 - [expectation-driven-science](https://github.com/samuhs/mad-science/blob/main/skills/expectation-driven-science/SKILL.md): hypothesis, prediction, verification; TDD for science
 - [developing-data-science-notebooks](https://github.com/samuhs/mad-science/blob/main/skills/developing-data-science-notebooks/SKILL.md): production-grade notebook practices
+- [data-science-charts](https://github.com/samuhs/mad-science/blob/main/skills/data-science-charts/SKILL.md): relevant, honest and readable charts in Python
 - [literature-research](https://github.com/samuhs/mad-science/blob/main/skills/literature-research/SKILL.md): state-of-the-art research saved as Markdown
 - [to-article](https://github.com/samuhs/mad-science/blob/main/skills/to-article/SKILL.md): writes or reviews a computer science article from the results
 - [critic-review](https://github.com/samuhs/mad-science/blob/main/skills/critic-review/SKILL.md): critical review of the whole project against the state of the art
