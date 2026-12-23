@@ -10,6 +10,10 @@ declare `version: 1.1.0`. [1.1.0] was released on 2026-12-23.
 
 ## [Unreleased]
 
+### Added
+
+- `examples/credit-default-smote/`: a second worked example. It runs the full flow on the UCI credit card default table and ends in a refuted hypothesis: SMOTE lowers average precision by 0.015. CI checks its saved results offline.
+
 ### Changed
 
 - The Parkinson's example keeps its splitters and models in one module, `protocols.py`, used by the scripts and the notebooks. No reported number changed.

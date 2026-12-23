@@ -1,0 +1,10 @@
+# Dataset download. Never commit the zip or the XLS.
+data/
+*.zip
+*.xls
+*.csv
+!results/summary.csv
+
+__pycache__/
+*.py[cod]
+.venv/

@@ -152,13 +152,14 @@ Worked examples live in [`examples/`](examples/). They are not skills. Each
 folder keeps the flow's artifacts (`docs/experiments-doc/`,
 `docs/experiments-pipeline/`, `docs/data-audit/`, `docs/eval-rigor/`) and a
 pinned command that reruns the numbers.
-[`.github/workflows/examples.yml`](.github/workflows/examples.yml) builds the
-Parkinson's image and checks the offline `--summary-only` summary: 80 columns,
-no color, and figures read from `results/summary.csv`.
+[`.github/workflows/examples.yml`](.github/workflows/examples.yml) builds each
+image and checks the saved results without network: an 80-column summary, no
+color, and figures that match `results/summary.csv`.
 
 | Example | What it shows |
 |---|---|
 | [`parkinsons-group-leakage`](examples/parkinsons-group-leakage/) | On the UCI Parkinson's voice recordings, a row-wise split puts the same subject in train and test. `/data-audit` is the gate that blocks it. |
+| [`credit-default-smote`](examples/credit-default-smote/) | On the UCI credit card default table, does SMOTE help? A rule fixed before training says no: average precision falls by 0.015, and the hypothesis is refuted. |
 
 <a href="examples/parkinsons-group-leakage/">
 <picture>
