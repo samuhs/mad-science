@@ -18,6 +18,7 @@ If you are using the experiment pipeline, update the doc at the end of each expe
 1. Load the development-principle skills below if needed:
   - **expectation-driven-science**: Development guide for the data-science process.
   - **developing-data-science-notebooks**: Development rules for writing usable, higher-quality notebooks in a data-science context.
+  - **data-science-charts**: Guidelines for relevant, honest and readable charts. Load it before writing the first plot, and apply it to every plot.
 
 2. Create the `.venv` with `uv` if it does not exist, and use it to run.
 

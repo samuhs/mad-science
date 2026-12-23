@@ -60,6 +60,7 @@ Source: `skills/what-i-do/SKILL.md` (wins over this file on divergence).
 | `/eval-rigor` | Audits statistical and empirical validity (uncertainty, paired tests, ablations, slices, generalization). | Gate after `/let-it-rip`, before validating claims. |
 | `/expectation-driven-science` | Scientific discipline (hypothesis → prediction → verification). | Rigor reference. |
 | `/developing-data-science-notebooks` | Production-grade notebook practices. | Creating/refactoring notebooks. |
+| `/data-science-charts` | Guidelines for relevant, honest and readable charts in Python. | Any plot; loaded by `/let-it-rip`. |
 | `/literature-research` | Research on primary sources, findings saved as Markdown. | State of the art. |
 | `/to-article` | Generates/structures/reviews a scientific-technical article. | Results become a paper. |
 | `/mad-science-setup` | Configures the repo layout and documents. | Once, before using the others. |

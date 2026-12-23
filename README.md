@@ -24,7 +24,7 @@ the time, and `/data-audit` blocks it before modeling.
 
 Methodology demo, not a diagnostic tool. Dataset: UCI Parkinson's Disease Classification (CC BY 4.0).
 
-**mad-science** is a set of 16 [Agent Skills](https://skills.sh/samuhs/mad-science)
+**mad-science** is a set of 17 [Agent Skills](https://skills.sh/samuhs/mad-science)
 that teach a coding agent to run machine learning and data science experiments the
 way a careful scientist would: state a falsifiable hypothesis, write down the
 expected result before looking at the data, implement the experiment in a Jupyter
@@ -190,6 +190,7 @@ no color, and figures read from `results/summary.csv`.
 |---|---|---|
 | `/expectation-driven-science` | The *hypothesis → prediction → verification* discipline (TDD for science). | Guiding any analysis/model driven by explicit expectations. |
 | `/developing-data-science-notebooks` | Production-grade notebook practices (structure, modularization, reproducibility). | Creating, refactoring or reviewing notebooks. |
+| `/data-science-charts` | Guidelines for relevant, honest and readable charts in Python (question first, chart choice, uncertainty, colour). | Any plot; `/let-it-rip` loads it before the first one. |
 | `/literature-research` | Researches high-trust primary sources and saves the findings as Markdown in the repo. | Before or alongside the hypothesis, to anchor it in the state of the art. |
 | `/to-article` | Generates, structures or reviews a scientific-technical article from results and docs. | When experiment results are ready to become a paper. |
 
@@ -216,6 +217,7 @@ no color, and figures read from `results/summary.csv`.
 | I want to move to execution | `/experiment-pipeline` → `/data-audit` → `/let-it-rip` |
 | I finished an experiment and want a code/notebook review | `/exp-review` |
 | I want to validate statistical significance, ablations, and slice errors before accepting results | `/eval-rigor` |
+| I want to make or fix a chart | `/data-science-charts` |
 | I want to turn the results into a paper | `/to-article` |
 
 ## FAQ

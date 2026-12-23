@@ -25,6 +25,7 @@ You have a hypothesis and want to test it. The flow has four steps, in order:
    - Before modeling, run **`/data-audit`** to gate dataset quality, PII hygiene, split integrity, and establish a mandatory trivial baseline.
 4. **`/let-it-rip`** — Implement the hypothesis safely in a notebook.
    - Follows the rules of `/expectation-driven-science` so the science code stays rigorous (expectation before trust, vertical slices, deviation-as-information).
+   - Every plot follows `/data-science-charts`, loaded before the first one is written.
    - Every implementation is reviewed by `/exp-review` to ensure the code/notebook state is sound before moving on.
    - After execution, run **`/eval-rigor`** to audit statistical and empirical validity (uncertainty, paired tests, ablations, slice error analysis) before declaring a hypothesis supported or refuted.
 
@@ -59,6 +60,7 @@ Development principles — reference material that guides **how** to develop, no
 |---|---|---|
 | `/expectation-driven-science` | Hypothesis → prediction → verification discipline | Any analysis/model driven by explicit expectations |
 | `/developing-data-science-notebooks` | Production-grade notebook practices (structure, modularization, reproducibility) | Creating/refactoring/reviewing notebooks |
+| `/data-science-charts` | Guidelines for relevant, honest and readable charts in Python (question first, chart choice, uncertainty, colour) | Any plot; loaded by `/let-it-rip` before the first one |
 
 
 ## Flow Checks
@@ -69,6 +71,6 @@ Development principles — reference material that guides **how** to develop, no
 | `/to-doc` | Experiment contract | Doc with baseline, metrics, validation | Trust before expectation |
 | `/experiment-pipeline` | Slice-based execution | Sliced pipeline + tracked rounds | Untracked experiment rounds |
 | `/data-audit` | Pre-modeling data & baseline gate | Audit report + dummy baseline + `Go`/`Fix-before-modeling` verdict | Modeling on leaky, broken, or PII-exposed data without a real floor |
-| `/let-it-rip` | Rigorous implementation | Notebook + expectation-driven rules | Ad-hoc science code |
+| `/let-it-rip` | Rigorous implementation | Notebook + expectation-driven rules + charts that answer a question | Ad-hoc science code |
 | `/exp-review` | Code & notebook verification | Approved code/notebook state | Unreviewed code defects / leakage / reproducibility gaps |
 | `/eval-rigor` | Statistical & empirical validation | Rigor report + `Supported`/`Inconclusive`/`Refuted` verdict | False positives, unquantified uncertainty, slice regressions |
