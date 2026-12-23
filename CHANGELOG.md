@@ -6,17 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
-declare `version: 1.0.0`. [1.0.0] was released on 2026-12-16.
+declare `version: 1.1.0`. [1.1.0] was released on 2026-12-23.
 
 ## [Unreleased]
 
-- Added `/data-science-charts`: guidelines for relevant, honest and readable charts in Python. `/let-it-rip` loads it before writing the first plot. Sources are in `docs/literature/2026-12-23_data-science-charts-python.md`.
-- Changed the charts in the Parkinson's example notebooks to follow `/data-science-charts`. Notebook 03 now plots the primary result: the paired ROC AUC gap with its 95% interval against +0.02. No reported number changed.
-- Changed `/exp-review`: the quality axis now checks the rendered charts against `/data-science-charts`. A misleading chart is a blocker.
-- Added `CITATION.cff` (Citation File Format 1.2.0) for citing this repository.
-- Added `examples/parkinsons-group-leakage/notebooks/`: exploration, experiment, and review notebooks that carry the phases before `run_experiment.py`. Committed outputs are aggregates only.
-- Added `examples/parkinsons-group-leakage/docs/article/article.md`: a methodology demonstration article on subject leakage in the Parkinson's voice example.
-- Fixed: Parkinson's example notebooks now pass nbformat validation; CI validates notebook schema.
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- `/data-science-charts`: guidelines for relevant, honest and readable charts in Python. `/let-it-rip` loads it before writing the first plot. Sources are in `docs/literature/2026-12-23_data-science-charts-python.md`. (#18)
+- `CITATION.cff` (Citation File Format 1.2.0) for citing this repository.
+- `examples/parkinsons-group-leakage/notebooks/`: exploration, experiment, and review notebooks that carry the phases before `run_experiment.py`. Committed outputs are aggregates only. (#14)
+- `examples/parkinsons-group-leakage/docs/article/article.md`: a methodology demonstration article on subject leakage in the Parkinson's voice example. (#17)
+
+### Changed
+
+- `/exp-review` checks the rendered charts against `/data-science-charts`. A misleading chart is a blocker. (#19)
+- `/exp-review` derives the approval status from the findings: any blocker means Needs Major Refactoring, any "should fix" means Requires Minor Revisions, and only optional items means Approved to Proceed. A labelled negative control is not a leakage blocker while its scores stay out of the conclusion. (#19)
+- The charts in the Parkinson's example notebooks follow `/data-science-charts`. Notebook 03 now plots the primary result: the paired ROC AUC gap with its 95% interval against +0.02. No reported number changed. (#18, #19)
+
+### Fixed
+
+- The Parkinson's example notebooks pass nbformat validation, and CI validates the notebook schema. (#15)
 
 ## [1.0.0] - 2026-12-16
 
@@ -117,4 +128,5 @@ Initial commit `8b35743`, the fix `613c0e4`, and PR #1.
 
 - The `experiment-graph` description had an unquoted `: `, which made its frontmatter invalid YAML, so strict parsers such as skills.sh could not read the skill. The validator now rejects that pattern. (`613c0e4`, documented in #1)
 
+[1.1.0]: https://github.com/samuhs/mad-science/releases/tag/v1.1.0
 [1.0.0]: https://github.com/samuhs/mad-science/releases/tag/v1.0.0
