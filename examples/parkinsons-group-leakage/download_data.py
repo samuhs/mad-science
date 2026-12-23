@@ -14,14 +14,22 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-from config import CSV_PATH, DATA_DIR, DATA_URL, RAR_SHA256, ZIP_MEMBER, ZIP_SHA256
+from config import (
+    CSV_PATH,
+    CSV_SHA256,
+    DATA_DIR,
+    DATA_URL,
+    RAR_SHA256,
+    ZIP_MEMBER,
+    ZIP_SHA256,
+)
 
 USER_AGENT = "mad-science-parkinsons-example/1.0"
 ZIP_PATH = DATA_DIR / "parkinsons-disease-classification.zip"
 RAR_PATH = DATA_DIR / ZIP_MEMBER
 
 
-def _sha256(path: Path) -> str:
+def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -44,7 +52,7 @@ def _download(url: str, dest: Path) -> None:
 
 
 def _require_hash(path: Path, expected: str, label: str) -> None:
-    got = _sha256(path)
+    got = sha256(path)
     if got != expected:
         path.unlink(missing_ok=True)
         raise SystemExit(f"SHA-256 mismatch for {label}: {got} != {expected}")
@@ -78,7 +86,7 @@ def _extract_rar(rar_path: Path, dest: Path) -> None:
 def ensure_csv() -> Path:
     """Download and extract if needed. Return the CSV path."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if not ZIP_PATH.exists() or _sha256(ZIP_PATH) != ZIP_SHA256:
+    if not ZIP_PATH.exists() or sha256(ZIP_PATH) != ZIP_SHA256:
         print(f"Downloading {DATA_URL}", file=sys.stderr)
         _download(DATA_URL, ZIP_PATH)
     _require_hash(ZIP_PATH, ZIP_SHA256, "UCI zip")
@@ -93,13 +101,14 @@ def ensure_csv() -> Path:
         archive.extract(ZIP_MEMBER, DATA_DIR)
 
     _require_hash(RAR_PATH, RAR_SHA256, "inner RAR")
-    if not CSV_PATH.exists():
+    if not CSV_PATH.exists() or sha256(CSV_PATH) != CSV_SHA256:
         _extract_rar(RAR_PATH, DATA_DIR)
         extracted = list(DATA_DIR.rglob("pd_speech_features.csv"))
         if not extracted:
             raise SystemExit("Extraction finished but pd_speech_features.csv is missing.")
         if extracted[0].resolve() != CSV_PATH.resolve():
             shutil.move(str(extracted[0]), CSV_PATH)
+        _require_hash(CSV_PATH, CSV_SHA256, "extracted CSV")
     print(f"CSV ready at {CSV_PATH}", file=sys.stderr)
     return CSV_PATH
 

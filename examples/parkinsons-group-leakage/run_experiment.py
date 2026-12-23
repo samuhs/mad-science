@@ -191,23 +191,19 @@ def train() -> dict:
     import inspect
     import platform
     import time
-    import warnings
 
     import numpy as np
-    from sklearn.dummy import DummyClassifier
-    from sklearn.ensemble import HistGradientBoostingClassifier
-    from sklearn.exceptions import ConvergenceWarning
-    from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import balanced_accuracy_score, brier_score_loss, roc_auc_score
-    from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
-    from sklearn.pipeline import Pipeline
-    from sklearn.preprocessing import StandardScaler
+    from sklearn.model_selection import StratifiedGroupKFold
 
     import pandas
     import scipy
     import sklearn
 
     from dataset import load_recordings
+    from protocols import MODEL_FACTORIES as factories
+    from protocols import PROTOCOLS as protocols
+    from protocols import fit_model, positive_proba, splits
 
     def weighted_roc_auc(y, score, w) -> float:
         mask = w > 0
@@ -281,45 +277,6 @@ def train() -> dict:
                     f"brier {brier} vs {brier_ref}."
                 )
 
-    def positive_proba(model, features) -> np.ndarray:
-        proba = model.predict_proba(features)
-        classes = model.classes_ if hasattr(model, "classes_") else model.named_steps["model"].classes_
-        return proba[:, list(classes).index(1)]
-
-    def make_dummy(seed: int) -> DummyClassifier:
-        return DummyClassifier(strategy="prior", random_state=seed)
-
-    def make_logreg(seed: int) -> Pipeline:
-        return Pipeline(
-            [
-                ("scaler", StandardScaler()),
-                (
-                    "model",
-                    # sklearn 1.10 regularizes with alpha (alpha=1/C). alpha=1
-                    # is L2 at the old C=1 default. Passing C warns on every fit.
-                    LogisticRegression(
-                        alpha=1.0,
-                        l1_ratio=0.0,
-                        solver="lbfgs",
-                        max_iter=5000,
-                        random_state=seed,
-                    ),
-                ),
-            ]
-        )
-
-    def make_hgb(seed: int) -> HistGradientBoostingClassifier:
-        return HistGradientBoostingClassifier(random_state=seed, early_stopping=False)
-
-    def fit_model(name: str, model, features, labels):
-        if name == "logistic_regression":
-            with warnings.catch_warnings():
-                warnings.simplefilter("error", ConvergenceWarning)
-                model.fit(features, labels)
-        else:
-            model.fit(features, labels)
-        return model
-
     def jsonable(value):
         if isinstance(value, dict):
             return {str(key): jsonable(item) for key, item in value.items()}
@@ -350,15 +307,9 @@ def train() -> dict:
     if cohort != expected_cohort:
         raise SystemExit(f"Cohort counts {cohort} do not match Sakar et al. 2019.")
 
-    factories = (
-        ("dummy_prior", make_dummy),
-        ("logistic_regression", make_logreg),
-        ("hist_gradient_boosting", make_hgb),
-    )
     model_params = {name: jsonable(factory(SEEDS[0]).get_params(deep=True)) for name, factory in factories}
     n_rows = int(data.y.shape[0])
     n_repeats = len(SEEDS)
-    protocols = ("naive", "honest")
     proba = {
         name: {protocol: np.empty((n_repeats, n_rows)) for protocol in protocols}
         for name, _factory in factories
@@ -377,12 +328,7 @@ def train() -> dict:
     for protocol in protocols:
         for repeat, seed in enumerate(SEEDS):
             print(f"{protocol} seed {seed} ({repeat + 1}/{n_repeats})", file=sys.stderr, flush=True)
-            if protocol == "naive":
-                folder = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=seed)
-                folds = list(folder.split(data.X, data.y))
-            else:
-                folder = StratifiedGroupKFold(n_splits=N_SPLITS, shuffle=True, random_state=seed)
-                folds = list(folder.split(data.X, data.y, data.groups))
+            folds = list(splits(protocol, seed, data.X, data.y, data.groups))
             fold_of = np.full(n_rows, -1, dtype=np.int64)
             for fold_id, (train_idx, test_idx) in enumerate(folds):
                 train_subjects = np.unique(data.groups[train_idx])
