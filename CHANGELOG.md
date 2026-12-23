@@ -6,23 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 The plugin manifests (`.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`)
-declare `version: 1.1.0`. [1.1.0] was released on 2026-12-23.
+declare `version: 1.2.0`. [1.2.0] was released on 2026-12-23.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 
-- `examples/credit-default-smote/`: a second worked example. It runs the full flow on the UCI credit card default table and ends in a refuted hypothesis: SMOTE lowers average precision by 0.015. CI checks its saved results offline.
+- `examples/credit-default-smote/`: a second worked example. It runs the full flow on the UCI credit card default table and ends in a refuted hypothesis: SMOTE lowers average precision by 0.015. CI checks its saved results offline. (#22)
 
 ### Changed
 
-- The Parkinson's example keeps its splitters and models in one module, `protocols.py`, used by the scripts and the notebooks. No reported number changed.
-- Notebook 03 of the example tests every support rule of the contract, and reads the `/exp-review` and `/data-audit` verdicts from their documents.
+- The Parkinson's example keeps its splitters and models in one module, `protocols.py`, used by the scripts and the notebooks. No reported number changed. (#21)
+- Notebook 03 of the example tests every support rule of the contract, and reads the `/exp-review` and `/data-audit` verdicts from their documents. (#21)
 
 ### Fixed
 
-- `/experiment-graph` reads dependencies written as `Experiment 3`, not only `E3`. Before, it drew those experiments with no edges and gave no warning. `/experiment-pipeline` now states the id format.
-- The Parkinson's example checks the SHA-256 of the CSV on every load. Before, an edited CSV with the right shape was accepted.
+- `/experiment-graph` reads dependencies written as `Experiment 3`, not only `E3`. Before, it drew those experiments with no edges and gave no warning. `/experiment-pipeline` now states the id format. (#23)
+- The Parkinson's example checks the SHA-256 of the CSV on every load. Before, an edited CSV with the right shape was accepted. (#21)
 
 ## [1.1.0] - 2026-12-23
 
@@ -142,5 +144,6 @@ Initial commit `8b35743`, the fix `613c0e4`, and PR #1.
 
 - The `experiment-graph` description had an unquoted `: `, which made its frontmatter invalid YAML, so strict parsers such as skills.sh could not read the skill. The validator now rejects that pattern. (`613c0e4`, documented in #1)
 
+[1.2.0]: https://github.com/samuhs/mad-science/releases/tag/v1.2.0
 [1.1.0]: https://github.com/samuhs/mad-science/releases/tag/v1.1.0
 [1.0.0]: https://github.com/samuhs/mad-science/releases/tag/v1.0.0
